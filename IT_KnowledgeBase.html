@@ -1,0 +1,3094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IT Support Knowledge Base — v6 (light)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0b0f19;
+      --muted: #5b667a;
+      --card: #ffffff;
+      --border: #e6eaf0;
+      --brand: #1976d2;
+      --brand-2: #0d47a1;
+      --brand-3: #64b5f6;
+      --shadow: 0 2px 12px rgba(2,6,23,0.08);
+      --radius: 12px;
+      --focus: 0 0 0 3px rgba(25, 118, 210, 0.35);
+      --chip-bg: #e3f2fd;
+      --chip-fg: #0d47a1;
+      --hl: #fff7b0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+      line-height: 1.55;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(25,118,210,0.08), transparent 40%),
+                  radial-gradient(900px 600px at 120% -20%, rgba(13,71,161,0.08), transparent 45%),
+                  var(--bg);
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px; }
+    .header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border);
+               backdrop-filter: saturate(140%) blur(8px);
+               background: color-mix(in oklab, var(--bg) 75%, white 25%, #ffffff 10%); }
+    .header-inner { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 14px 24px; max-width: 1280px; margin: 0 auto; }
+    .brand h1 { margin: 0; font-size: 20px; font-weight: 800; color: #0a1630; }
+    .brand { display:flex; gap:12px; align-items:center; }
+.brand img { height:36px; }
+[data-theme="dark"] .brand img { filter: brightness(0) invert(1); mix-blend-mode: luminosity; }
+.btn { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 10px;
+            padding: 8px 12px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
+    .btn:hover { border-color: var(--brand-3); }
+    .toolbar { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin: 22px 0; }
+    .search input { width: 100%; padding: 14px 46px 14px 16px; border-radius: 12px; border: 1px solid var(--border);
+                     background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+    .filters select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+    .category-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: clip; }
+    .category-header { padding: 16px; display: flex; align-items: center; justify-content: space-between;
+                        background: linear-gradient(180deg, var(--brand), var(--brand-2)); color: #fff; cursor: pointer; }
+    .category-content { display: none; padding: 16px; background: #f7fbff; }
+    .category-card[aria-expanded="true"] .category-content { display: block; }
+    .topic-title, .category-title { font-weight: 800; }
+    .topic-overview { color: var(--muted); margin: 6px 0 8px; }
+    .tier-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-fg); border: 1px solid color-mix(in oklab, var(--brand), #000 10%); }
+    .ul { list-style: none; padding: 0; margin: 0; } .ul li { position: relative; padding-left: 16px; margin: 6px 0; }
+    .ul li::before { content: "•"; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
+    mark.hl { background: var(--hl); padding: 0 2px; border-radius: 3px; }
+    .linkbtn { margin-left: 8px; font-size: 12px; padding: 2px 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); cursor: pointer; }
+    #backToTop { position: fixed; right: 20px; bottom: 20px; display: none; padding: 10px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); box-shadow: var(--shadow); font-weight: 700; }
+    #backToTop.show { display: inline-block; }
+    .empty { text-align: center; padding: 36px; background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    @media print { .header, .toolbar, #backToTop { display: none !important; } body { background: #fff; } .category-content { display: block !important; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand" aria-label="Brand"><img src="https://solpartservices.com/wp-content/uploads/2024/03/SPS-Doc-Logo.jpg" alt="SPS logo" /><h1>Complete IT Support Knowledge Base</h1></div>
+      <div class="quick" role="toolbar" aria-label="Quick actions">
+        <button class="btn" id="toggleTheme" title="Toggle dark mode (D)">🌗 Theme</button>
+        <button class="btn" id="expandAll" title="Expand all (E)">⤢ Expand</button>
+        <button class="btn" id="collapseAll" title="Collapse all (C)">⤡ Collapse</button>
+        <button class="btn" id="print" title="Print / Save PDF (P)">🖨️ Print</button>
+        <button class="btn" id="shortcuts" title="Keyboard shortcuts">⌨️ Shortcuts</button>
+        <button class="btn" id="reset" title="Reset filters">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <section class="toolbar" aria-label="Search and filters">
+      <div class="search"><input id="q" type="search" placeholder="Search topics, vendors, issues, commands…" autocomplete="off" /></div>
+      <div class="filters">
+        <select id="categoryFilter"><option value="">All Categories</option></select>
+        <select id="tierFilter"><option value="">All Tiers</option><option>Tier 1</option><option>Tier 2</option><option>Tier 3</option><option>Leadership</option></select>
+      </div>
+    </section>
+    <p class="muted" id="count" aria-live="polite"></p>
+
+    <section id="knowledgeBase" class="grid">
+<div aria-expanded="false" class="category-card" data-category="Authentication &amp; Identity">
+<div aria-controls="cat-content-1" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">🔐 Authentication &amp; Identity</div>
+<div>Multi-factor authentication, SSO, and directory services</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-1">
+<div class="topic" data-keywords="mfa multi-factor authentication duo okta microsoft authenticator sms totp push notifications" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Multi-Factor Authentication (MFA)
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            MFA requires users to provide two or more verification factors to gain access to resources.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Microsoft Authenticator</span>
+<span class="vendor-tag">Google Authenticator</span>
+<span class="vendor-tag">Okta</span>
+<span class="vendor-tag">Duo</span>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>User can't receive SMS codes - check phone number, carrier blocks</li>
+<li>Authenticator app not syncing - time sync issues on device</li>
+<li>Lost phone/token - admin reset required with identity verification</li>
+<li>Push notifications not working - app permissions, network issues</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Verify user identity before MFA resets</li>
+<li>Check time synchronization on devices</li>
+<li>Ensure authenticator apps are updated</li>
+<li>Test alternative MFA methods</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Identity Team → Security Team → Vendor Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="sso single sign on saml oauth azure ad okta adfs auth0 identity provider" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Single Sign-On (SSO)
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            SSO allows users to access multiple applications with one set of credentials.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Azure AD</span>
+<span class="vendor-tag">Okta</span>
+<span class="vendor-tag">ADFS</span>
+<span class="vendor-tag">Auth0</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>SAML 2.0: XML-based standard for exchanging authentication data</li>
+<li>OAuth 2.0: Authorization framework for API access</li>
+<li>OpenID Connect: Identity layer on top of OAuth 2.0</li>
+<li>Identity Provider (IdP): Central authentication service</li>
+<li>Service Provider (SP): Applications that trust the IdP</li>
+<li>Attribute mapping: User data passed between systems</li>
+<li>Session management: Controlling user sessions across apps</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>SAML assertion errors - certificate/time sync issues</li>
+<li>Attribute mapping problems - incorrect user data passed</li>
+<li>Session timeout conflicts between IdP and SP</li>
+<li>Certificate expiration causing auth failures</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: SSO Administrator → Identity Architecture → Vendor Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="active directory domain controller fsmo group policy ldap replication" data-tier="Tier 1-3">
+<div class="topic-title">
+                            Active Directory
+                            <span class="tier-badge tier-2">Tier 1-3</span>
+</div>
+<div class="topic-overview">
+                            Centralized directory service for managing users, computers, and resources in Windows environments.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Microsoft AD</span>
+<span class="vendor-tag">Azure AD</span>
+<span class="vendor-tag">AWS Directory Service</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>Domain Controllers: Servers hosting AD database</li>
+<li>FSMO Roles: Single-master operations (PDC, RID, Schema, etc.)</li>
+<li>Organizational Units (OUs): Logical containers for objects</li>
+<li>Group Policy: Centralized configuration management</li>
+<li>Trust relationships: Inter-domain authentication</li>
+<li>Replication: Synchronizing AD data between DCs</li>
+<li>LDAP: Protocol for accessing directory information</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Account lockouts - failed password attempts, service accounts</li>
+<li>Password policy violations - complexity, history, age requirements</li>
+<li>Group Policy not applying - replication, filtering issues</li>
+<li>Computer trust relationship failures</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Use Event Viewer to check security and system logs</li>
+<li>Run dcdiag and repadmin for replication health</li>
+<li>Check time synchronization across all DCs</li>
+<li>Verify DNS configuration and SRV records</li>
+<li>Test network connectivity between sites</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Domain Administrator → Directory Services → Microsoft Support</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="Network Infrastructure">
+<div aria-controls="cat-content-2" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">🌐 Network Infrastructure</div>
+<div>TCP/IP, firewalls, wireless, and VPN technologies</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-2">
+<div class="topic" data-keywords="tcp ip network connectivity ping dns dhcp osi model subnetting" data-tier="Tier 1-2">
+<div class="topic-title">
+                            TCP/IP Fundamentals  
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Foundation of modern networking using IP addresses, ports, and protocols.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Cisco</span>
+<span class="vendor-tag">Juniper</span>
+<span class="vendor-tag">Meraki</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>OSI Model: 7-layer network communication framework</li>
+<li>IP Addressing: IPv4 (192.168.1.1) and IPv6 (2001:db8::1)</li>
+<li>Subnetting: Dividing networks into smaller segments</li>
+<li>DHCP: Automatic IP address assignment</li>
+<li>DNS: Domain name to IP address resolution</li>
+<li>NAT: Network Address Translation for private/public IPs</li>
+<li>VLANs: Virtual LANs for network segmentation</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>IP conflicts - duplicate addresses on network</li>
+<li>DHCP scope exhaustion - no available IP addresses</li>
+<li>DNS resolution failures - can't resolve domain names</li>
+<li>Subnet misconfiguration - devices can't communicate</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting Steps:</div>
+<ul class="details-list">
+<li>Use ping to test basic connectivity</li>
+<li>Use ipconfig/ifconfig to check IP configuration</li>
+<li>Use nslookup/dig to test DNS resolution</li>
+<li>Check DHCP server logs for lease issues</li>
+<li>Verify VLAN assignments and trunk configurations</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Quick Commands:</div>
+<div class="command-box">
+                                ping 8.8.8.8 - Test internet connectivity<br/>
+                                ipconfig /all - Show network configuration<br/>
+                                nslookup google.com - Test DNS resolution<br/>
+                                tracert destination - Trace network path
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Network Administrator → Network Engineering → Vendor Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="wifi wireless network connection signal strength wpa2 wpa3 802.11" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Wireless Networks
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Wireless LAN infrastructure providing WiFi connectivity with proper security, performance, and coverage.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Cisco</span>
+<span class="vendor-tag">Aruba</span>
+<span class="vendor-tag">Ubiquiti</span>
+<span class="vendor-tag">Meraki</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>802.11 standards: a/b/g/n/ac/ax (WiFi 6) specifications</li>
+<li>WPA3/WPA2: WiFi security protocols and encryption</li>
+<li>Channel planning: Avoiding interference with proper channel selection</li>
+<li>Roaming: Seamless handoffs between access points</li>
+<li>Load balancing: Distributing clients across APs</li>
+<li>Site surveys: RF planning and coverage analysis</li>
+<li>Guest networks: Isolated network access for visitors</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Poor signal strength - distance, obstacles, interference</li>
+<li>Slow speeds - channel congestion, bandwidth limitations</li>
+<li>Authentication failures - wrong credentials, certificate issues</li>
+<li>Roaming problems - sticky clients, poor handoff</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Use WiFi analyzer tools to check signal strength</li>
+<li>Test connectivity from different locations</li>
+<li>Check access point logs for authentication errors</li>
+<li>Verify DHCP availability on wireless networks</li>
+<li>Test with different devices to isolate client issues</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Wireless Administrator → RF Engineering → Vendor Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="firewall security rules palo alto fortinet checkpoint ips intrusion prevention" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Firewall Management
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Network security devices that control traffic flow based on predetermined security rules and policies.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Palo Alto</span>
+<span class="vendor-tag">Fortinet</span>
+<span class="vendor-tag">Cisco ASA</span>
+<span class="vendor-tag">pfSense</span>
+<span class="vendor-tag">SonicWall</span>
+<span class="vendor-tag">Checkpoint</span>
+<span class="vendor-tag">Meraki</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>Stateful inspection: Tracking connection states</li>
+<li>Application-layer filtering: Deep packet inspection</li>
+<li>Intrusion Prevention (IPS): Real-time threat blocking</li>
+<li>URL filtering: Web content categorization and blocking</li>
+<li>SSL inspection: Decrypting encrypted traffic for analysis</li>
+<li>High Availability: Redundant firewall configurations</li>
+<li>Logging and monitoring: Traffic analysis and compliance</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Blocked legitimate traffic - overly restrictive rules</li>
+<li>Performance degradation - high CPU/memory usage</li>
+<li>SSL certificate errors with inspection enabled</li>
+<li>VPN connectivity issues through firewall</li>
+<li>Log storage exhaustion - insufficient disk space</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Review firewall logs for blocked connections</li>
+<li>Check rule order and precedence</li>
+<li>Monitor resource utilization</li>
+<li>Verify NAT and routing configurations</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Firewall Administrator → Security Team → Vendor TAC</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="Server Infrastructure">
+<div aria-controls="cat-content-3" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">🖥️ Server Infrastructure</div>
+<div>Virtualization, Windows/Linux servers, and databases</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-3">
+<div class="topic" data-keywords="vmware virtualization hypervisor esxi hyper-v virtual machine vm" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Virtualization Platforms
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Hypervisor technology that allows multiple virtual machines to run on single physical hardware.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">VMware vSphere</span>
+<span class="vendor-tag">Microsoft Hyper-V</span>
+<span class="vendor-tag">Citrix XenServer</span>
+<span class="vendor-tag">Proxmox</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>Type 1 hypervisors: Bare-metal (ESXi, Hyper-V Server)</li>
+<li>Type 2 hypervisors: Hosted (VMware Workstation, VirtualBox)</li>
+<li>Resource allocation: CPU, memory, storage, network assignment</li>
+<li>High Availability: Automatic VM restart on host failure</li>
+<li>vMotion/Live Migration: Moving VMs between hosts without downtime</li>
+<li>Snapshots: Point-in-time VM state capture</li>
+<li>Resource pools: Grouping and managing compute resources</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>VM performance degradation - resource contention</li>
+<li>Storage latency - slow disk I/O affecting VMs</li>
+<li>Network connectivity issues - virtual switch problems</li>
+<li>VM won't start - insufficient resources, file locks</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Monitor host resource utilization</li>
+<li>Check VM resource allocation and limits</li>
+<li>Verify network configuration and virtual switches</li>
+<li>Review hypervisor logs for hardware errors</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Virtualization Admin → Infrastructure Team → Vendor Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="windows server powershell wsus sccm domain controller file server" data-tier="Tier 1-3">
+<div class="topic-title">
+                            Windows Server Administration
+                            <span class="tier-badge tier-2">Tier 1-3</span>
+</div>
+<div class="topic-overview">
+                            Microsoft's server operating system providing various roles and services for enterprise environments.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Windows Server</span>
+<span class="vendor-tag">PowerShell</span>
+<span class="vendor-tag">WSUS</span>
+<span class="vendor-tag">SCCM</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>Server roles: Domain Controller, File Server, Print Server, etc.</li>
+<li>Windows Features: IIS, .NET Framework, Hyper-V role</li>
+<li>PowerShell: Command-line automation and scripting</li>
+<li>Group Policy: Centralized configuration management</li>
+<li>Windows Updates: WSUS for centralized patch management</li>
+<li>Event Logs: System, Application, Security log monitoring</li>
+<li>Services management: Windows services configuration</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Windows updates failing - insufficient space, corrupted files</li>
+<li>Service startup failures - dependencies, permissions</li>
+<li>High CPU/memory usage - runaway processes</li>
+<li>Event log errors - system and application issues</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Check Event Viewer for system and application errors</li>
+<li>Use Performance Monitor to track resource usage</li>
+<li>Run Windows Update troubleshooter</li>
+<li>Verify service dependencies and startup types</li>
+<li>Test Group Policy with gpupdate and rsop.msc</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 PowerShell Commands:</div>
+<div class="command-box">
+                                Get-Service - List all services<br/>
+                                Get-EventLog System -Newest 50 - Recent events<br/>
+                                Get-Process | Sort CPU -Desc - Top CPU processes<br/>
+                                Test-NetConnection server -Port 80 - Test connectivity
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Windows Administrator → System Engineering 
+→ Microsoft Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="database sql server mysql oracle postgresql mongodb performance backup" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Database Management
+                            <span class="tier-badge tier-3">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Database systems that store, organize, and manage data for applications and services.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">SQL Server</span>
+<span class="vendor-tag">Oracle</span>
+<span class="vendor-tag">MySQL</span>
+<span class="vendor-tag">PostgreSQL</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>RDBMS: Relational databases with ACID properties</li>
+<li>NoSQL: Document, key-value, graph databases</li>
+<li>Backup strategies: Full, differential, transaction log backups</li>
+<li>Performance tuning: Indexing, query optimization</li>
+<li>High availability: Clustering, replication, failover</li>
+<li>Security: Encryption, access controls, auditing</li>
+<li>Monitoring: Performance metrics, slow query analysis</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Slow query performance - missing indexes, poor queries</li>
+<li>Database connectivity issues - connection pool exhaustion</li>
+<li>Transaction log growth - insufficient log backup</li>
+<li>Deadlocks and blocking - concurrent access conflicts</li>
+<li>Backup failures - insufficient space, permissions</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Monitor database performance counters and wait stats</li>
+<li>Review query execution plans for optimization</li>
+<li>Check database error logs for issues</li>
+<li>Verify backup job status and history</li>
+<li>Test database connectivity from application servers</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 SQL Commands:</div>
+<div class="command-box">
+                                SELECT @@VERSION - Check SQL Server version<br/>
+                                EXEC sp_who2 - Show active connections<br/>
+                                DBCC CHECKDB - Check database integrity<br/>
+                                SELECT * FROM sys.dm_exec_requests - Active queries
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Database Administrator → Database 
+→ Microsoft Support</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="Cloud Platforms">
+<div aria-controls="cat-content-4" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">☁️ Cloud Platforms</div>
+<div>Microsoft 365, Azure, AWS, and cloud services</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-4">
+<div class="topic" data-keywords="microsoft 365 office 365 exchange online sharepoint teams onedrive email" data-tier="Tier 1-3">
+<div class="topic-title">
+                            Microsoft 365
+                            <span class="tier-badge tier-2">Tier 1-3</span>
+</div>
+<div class="topic-overview">
+                            Microsoft's cloud productivity suite providing email, collaboration, file storage, and device management.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Exchange Online</span>
+<span class="vendor-tag">SharePoint</span>
+<span class="vendor-tag">Teams</span>
+<span class="vendor-tag">OneDrive</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>Exchange Online: Cloud-based email and calendaring</li>
+<li>SharePoint Online: Document management and collaboration</li>
+<li>Microsoft Teams: Chat, video conferencing, file sharing</li>
+<li>OneDrive: Personal cloud file storage and sync</li>
+<li>Power Platform: Power BI, Power Apps, Power Automate</li>
+<li>Licensing models: E1, E3, E5 feature differences</li>
+<li>Admin centers: Multiple portals for different services</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Email delivery problems - spam filters, transport rules</li>
+<li>OneDrive sync issues - file conflicts, permissions</li>
+<li>Teams meeting problems - audio/video, sharing issues</li>
+<li>SharePoint access denied - permissions, external sharing</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Use Message Trace to track email delivery</li>
+<li>Check OneDrive sync client logs and reset if needed</li>
+<li>Test Teams connectivity and firewall requirements</li>
+<li>Verify SharePoint permissions and sharing settings</li>
+<li>Review Intune enrollment logs and device compliance</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 PowerShell for M365:</div>
+<div class="command-box">
+                                Connect-MsolService - Connect to M365<br/>
+                                Get-MsolUser - List all users<br/>
+                                Get-MessageTrace - Track email delivery<br/>
+                                Set-ExecutionPolicy RemoteSigned - Allow scripts
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: M365 Administrator → Microsoft Support → Premier Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="microsoft azure vm storage account resource group network security group" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Microsoft Azure
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Microsoft's cloud platform providing infrastructure, platform, and software services.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Azure VMs</span>
+<span class="vendor-tag">Storage Accounts</span>
+<span class="vendor-tag">App Services</span>
+<span class="vendor-tag">Azure AD</span>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>VM connectivity issues - NSGs, firewall, RDP/SSH</li>
+<li>Storage access problems - keys, SAS tokens, permissions</li>
+<li>Azure AD sync failures - connector issues, filtering</li>
+<li>High costs - unused resources, oversized instances</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Azure CLI Commands:</div>
+<div class="command-box">
+                                az login - Login to Azure<br/>
+                                az vm list - List all VMs<br/>
+                                az storage account list - List storage accounts<br/>
+                                az group list - List resource groups
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Azure Administrator → Cloud Engineering → Microsoft Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="microsoft intune mdm mobile device management compliance autopilot" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Microsoft Intune
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Cloud-based mobile device management (MDM) and mobile application management (MAM) service.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Intune</span>
+<span class="vendor-tag">Autopilot</span>
+<span class="vendor-tag">Company Portal</span>
+<span class="vendor-tag">Endpoint Manager</span>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Device enrollment failures - network, certificates</li>
+<li>Policy not applying - sync issues, targeting problems</li>
+<li>App deployment failures - dependencies, permissions</li>
+<li>Compliance issues - device not meeting requirements</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Check device enrollment status in Endpoint Manager</li>
+<li>Review device compliance policies and status</li>
+<li>Verify app deployment status and error codes</li>
+<li>Force device sync from Company Portal</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Intune Administrator → Microsoft Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="aws amazon web services ec2 s3 rds lambda cloudwatch" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Amazon Web Services (AWS)
+                            <span class="tier-badge tier-3">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Amazon's comprehensive cloud computing platform offering compute, storage, networking, and managed services.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">EC2</span>
+<span class="vendor-tag">S3</span>
+<span class="vendor-tag">RDS</span>
+<span class="vendor-tag">Lambda</span>
+<span class="vendor-tag">CloudFormation</span>
+<span class="vendor-tag">Route 53</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>EC2: Virtual servers with various instance types</li>
+<li>S3: Object storage with different storage classes</li>
+<li>VPC: Virtual Private Cloud for network isolation</li>
+<li>IAM: Identity and Access Management for security</li>
+<li>RDS: Managed relational database services</li>
+<li>Lambda: Serverless computing platform</li>
+<li>CloudWatch: Monitoring and logging service</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>EC2 instances unreachable - security groups, NACLs</li>
+<li>S3 access denied - bucket policies, IAM permissions</li>
+<li>RDS connection failures - security groups, parameter groups</li>
+<li>High AWS costs - unused resources, oversized instances</li>
+<li>Lambda function timeouts - performance, memory limits</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Check CloudWatch logs and metrics for errors</li>
+<li>Verify security group and NACL configurations</li>
+<li>Test IAM permissions with policy simulator</li>
+<li>Review AWS Trusted Advisor recommendations</li>
+<li>Monitor resource utilization and right-size instances</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 AWS CLI Commands:</div>
+<div class="command-box">
+                                aws configure - Setup AWS CLI<br/>
+                                aws ec2 describe-instances - List EC2 instances<br/>
+                                aws s3 ls - List S3 buckets<br/>
+                                aws rds describe-db-instances - List RDS instances
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Cloud Administrator → Cloud Architecture → AWS Support</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="Security &amp; Compliance">
+<div aria-controls="cat-content-5" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">🛡️ Security &amp; Compliance</div>
+<div>Endpoint security, email security, and Microsoft Defender</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-5">
+<div class="topic" data-keywords="microsoft defender endpoint security antivirus malware windows defender" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Microsoft Defender
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Microsoft's comprehensive endpoint security solution providing antivirus, EDR, and threat protection.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Windows Defender</span>
+<span class="vendor-tag">Defender for Endpoint</span>
+<span class="vendor-tag">Defender for Office 365</span>
+<span class="vendor-tag">Security Center</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>Real-time protection: Continuous monitoring and threat detection</li>
+<li>Behavioral analysis: AI/ML-based threat identification</li>
+<li>Quarantine management: Isolating suspicious files</li>
+<li>Centralized management: Policy deployment and monitoring</li>
+<li>Incident response: Automated threat remediation</li>
+<li>Compliance reporting: Security posture documentation</li>
+<li>Integration: SIEM, SOAR platform connectivity</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Real-time protection disabled - group policy, malware</li>
+<li>Definition updates failing - network, proxy issues</li>
+<li>False positives - legitimate files quarantined</li>
+<li>Performance impact - high CPU during scans</li>
+<li>Policy conflicts - multiple security products</li>
+<li>Agent communication failures - network, proxy issues</li>
+<li>Update failures - signature database issues</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Review quarantine logs and restore false positives</li>
+<li>Check agent status and communication with management server</li>
+<li>Verify exclusions for known good applications</li>
+<li>Monitor system performance impact</li>
+<li>Test network connectivity to security cloud services</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 PowerShell Commands:</div>
+<div class="command-box">
+                                Get-MpPreference - Get Defender settings<br/>
+                                Update-MpSignature - Update definitions<br/>
+                                Start-MpScan - Start manual scan<br/>
+                                Get-MpThreatDetection - Check threat history
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Security Analyst → SOC Team → Microsoft Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="email security proofpoint mimecast phishing spam dmarc spf dkim" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Email Security
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Protection against email-based threats including phishing, malware, spam, and data loss prevention.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Proofpoint</span>
+<span class="vendor-tag">Mimecast</span>
+<span class="vendor-tag">Defender for Office 365</span>
+<span class="vendor-tag">Barracuda</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>Anti-phishing: URL rewriting, safe links, attachment sandboxing</li>
+<li>DMARC/SPF/DKIM: Email authentication protocols</li>
+<li>DLP: Data Loss Prevention for sensitive information</li>
+<li>Encryption: Secure email transmission and storage</li>
+<li>Threat intelligence: Real-time threat feed updates</li>
+<li>User training: Integrated security awareness programs</li>
+<li>Incident response: Automated threat removal and notification</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Legitimate emails blocked - overly aggressive filtering</li>
+<li>Phishing emails bypassing filters - new attack vectors</li>
+<li>Email delays - scanning and analysis overhead</li>
+<li>DMARC/SPF failures - DNS configuration issues</li>
+<li>User complaints about security warnings</li>
+<li>Encryption key management problems</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Review email security logs and quarantine reports</li>
+<li>Check SPF, DKIM, and DMARC record configuration</li>
+<li>Test email flow with message tracing tools</li>
+<li>Verify whitelist and blacklist configurations</li>
+<li>Monitor threat intelligence feed updates</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 DNS Records Check:</div>
+<div class="command-box">
+                                nslookup -type=TXT domain.com - Check SPF<br/>
+                                nslookup -type=TXT _dmarc.domain.com - Check DMARC<br/>
+                                nslookup -type=TXT selector._domainkey.domain.com - DKIM
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Email Administrator → Security Team → Vendor TAC</div>
+</div>
+</div>
+<!-- Add these additional topics to the Security & Compliance section -->
+<div class="topic" data-keywords="compliance frameworks sox hipaa pci-dss gdpr regulations audit" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Compliance Frameworks
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Understanding regulatory compliance requirements and implementing controls to meet industry standards.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">SOX</span>
+<span class="vendor-tag">HIPAA</span>
+<span class="vendor-tag">PCI-DSS</span>
+<span class="vendor-tag">GDPR</span>
+<span class="vendor-tag">SOC 2</span>
+<span class="vendor-tag">ISO 27001</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Major Compliance Frameworks:</div>
+<ul class="details-list">
+<li><strong>SOX:</strong> Financial reporting controls and data integrity</li>
+<li><strong>HIPAA:</strong> Healthcare data protection and privacy</li>
+<li><strong>PCI-DSS:</strong> Payment card data security standards</li>
+<li><strong>GDPR:</strong> EU data protection and privacy rights</li>
+<li><strong>SOC 2:</strong> Service organization control audits</li>
+<li><strong>ISO 27001:</strong> Information security management systems</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 IT Compliance Requirements:</div>
+<ul class="details-list">
+<li>Data encryption at rest and in transit</li>
+<li>Access controls and privilege management</li>
+<li>Audit logging and monitoring systems</li>
+<li>Incident response and breach notification</li>
+<li>Regular security assessments and testing</li>
+<li>Employee training and awareness programs</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Compliance Officer → Legal → External Auditors</div>
+</div>
+</div>
+<div class="topic" data-keywords="vulnerability management patching cve scanning remediation" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Vulnerability Management
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Systematic approach to identifying, assessing, and remediating security vulnerabilities across IT infrastructure.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Nessus</span>
+<span class="vendor-tag">Qualys</span>
+<span class="vendor-tag">Rapid7</span>
+<span class="vendor-tag">OpenVAS</span>
+<span class="vendor-tag">Microsoft WSUS</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Vulnerability Management Process:</div>
+<ul class="details-list">
+<li><strong>Discovery:</strong> Asset inventory and vulnerability scanning</li>
+<li><strong>Assessment:</strong> Risk rating and impact analysis</li>
+<li><strong>Prioritization:</strong> CVSS scores and business context</li>
+<li><strong>Remediation:</strong> Patching, configuration, mitigation</li>
+<li><strong>Verification:</strong> Confirming fixes are effective</li>
+<li><strong>Reporting:</strong> Metrics and compliance tracking</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Challenges:</div>
+<ul class="details-list">
+<li>Patch management scheduling and testing</li>
+<li>Legacy systems with limited update support</li>
+<li>False positives in vulnerability scans</li>
+<li>Coordination between IT and security teams</li>
+<li>Balancing security with system availability</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Best Practices:</div>
+<ul class="details-list">
+<li>Regular scanning schedule (weekly/monthly)</li>
+<li>Automated patch deployment for critical updates</li>
+<li>Risk-based prioritization of remediation efforts</li>
+<li>Change management integration for patches</li>
+<li>Continuous monitoring and metrics tracking</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Vulnerability Manager → CISO → Executive Leadership (for critical findings)</div>
+</div>
+</div>
+<div class="topic" data-keywords="identity governance access management privileged accounts lifecycle" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Identity Governance &amp; Access Management
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Comprehensive approach to managing user identities, access rights, and privileged accounts throughout their lifecycle.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">SailPoint</span>
+<span class="vendor-tag">Okta</span>
+<span class="vendor-tag">CyberArk</span>
+<span class="vendor-tag">BeyondTrust</span>
+<span class="vendor-tag">Microsoft Identity Manager</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Core IGA Components:</div>
+<ul class="details-list">
+<li><strong>Identity Lifecycle:</strong> Joiner/Mover/Leaver processes</li>
+<li><strong>Access Certification:</strong> Regular review of user permissions</li>
+<li><strong>Privileged Access:</strong> Admin account management and monitoring</li>
+<li><strong>Role-Based Access:</strong> Standardized permission sets</li>
+<li><strong>Segregation of Duties:</strong> Preventing conflicting access</li>
+<li><strong>Analytics:</strong> Unusual access pattern detection</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Red Flags to Monitor:</div>
+<ul class="details-list">
+<li>Dormant accounts with active permissions</li>
+<li>Excessive privileged access accumulation</li>
+<li>Failed access certification campaigns</li>
+<li>Unauthorized access attempts or patterns</li>
+<li>Shared accounts or credential violations</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Implementation Steps:</div>
+<ul class="details-list">
+<li>Complete identity and access inventory</li>
+<li>Define roles and access standards</li>
+<li>Implement automated provisioning workflows</li>
+<li>Establish regular access reviews</li>
+<li>Deploy privileged access management</li>
+<li>Monitor and report on access analytics</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Identity Manager → Security Architecture → Compliance Team</div>
+</div>
+</div>
+<div class="topic" data-keywords="data protection privacy encryption classification dlp gdpr" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Data Protection &amp; Privacy
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Implementing controls to protect sensitive data throughout its lifecycle and ensure privacy compliance.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Microsoft Purview</span>
+<span class="vendor-tag">Symantec DLP</span>
+<span class="vendor-tag">Forcepoint</span>
+<span class="vendor-tag">Varonis</span>
+<span class="vendor-tag">Vera</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Data Classification Levels:</div>
+<ul class="details-list">
+<li><strong>Public:</strong> No harm if disclosed (marketing materials)</li>
+<li><strong>Internal:</strong> Limited to organization (policies, procedures)</li>
+<li><strong>Confidential:</strong> Restricted access (financial data, contracts)</li>
+<li><strong>Restricted:</strong> Highest protection (PII, PHI, payment data)</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Protection Controls:</div>
+<ul class="details-list">
+<li>Data Loss Prevention (DLP) policies and monitoring</li>
+<li>Encryption for data at rest and in transit</li>
+<li>Access controls based on data classification</li>
+<li>Data masking and tokenization for development</li>
+<li>Secure data disposal and retention policies</li>
+<li>Privacy impact assessments for new systems</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Privacy Incident Response:</div>
+<ul class="details-list">
+<li>Immediate containment and impact assessment</li>
+<li>Notification requirements and timelines</li>
+<li>Affected individual communication</li>
+<li>Regulatory reporting obligations</li>
+<li>Forensic investigation and remediation</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 IMMEDIATE: Data breach → Privacy Officer → Legal → Regulatory authorities (72 hours)</div>
+</div>
+</div>
+<div class="topic" data-keywords="security awareness training phishing simulation cyber education" data-tier="Tier 1-3">
+<div class="topic-title">
+                            Security Awareness Training
+                            <span class="tier-badge tier-1">Tier 1-3</span>
+</div>
+<div class="topic-overview">
+                            Ongoing education programs to build security-conscious culture and reduce human-related security risks.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">KnowBe4</span>
+<span class="vendor-tag">Proofpoint</span>
+<span class="vendor-tag">Mimecast</span>
+<span class="vendor-tag">SANS</span>
+<span class="vendor-tag">Cybrary</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Core Training Topics:</div>
+<ul class="details-list">
+<li><strong>Phishing:</strong> Email, SMS, and voice-based attacks</li>
+<li><strong>Password Security:</strong> Strong passwords and MFA</li>
+<li><strong>Social Engineering:</strong> Manipulation tactics and defenses</li>
+<li><strong>Physical Security:</strong> Device and facility protection</li>
+<li><strong>Data Handling:</strong> Classification and protection requirements</li>
+<li><strong>Incident Reporting:</strong> When and how to report security issues</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Program Components:</div>
+<ul class="details-list">
+<li>Annual mandatory training for all employees</li>
+<li>Monthly phishing simulation campaigns</li>
+<li>Role-specific training (IT, HR, Finance)</li>
+<li>New hire security orientation</li>
+<li>Targeted training for phishing simulation failures</li>
+<li>Security awareness communications and reminders</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">📊 Success Metrics:</div>
+<ul class="details-list">
+<li>Training completion rates (target: 95%+)</li>
+<li>Phishing click rates (target: &lt;5%)</li>
+<li>Security incident reporting increases</li>
+<li>Time to complete training modules</li>
+<li>Quiz scores and knowledge retention</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">💡 Remember: Employees are your first line of defense when properly trained</div>
+</div>
+</div>
+<div class="topic" data-keywords="business continuity disaster recovery drp bcp crisis management" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Business Continuity Planning
+                            <span class="tier-badge tier-3">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Comprehensive planning to ensure business operations continue during and after disruptive events.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">VMware SRM</span>
+<span class="vendor-tag">Veeam</span>
+<span class="vendor-tag">Azure Site Recovery</span>
+<span class="vendor-tag">AWS Disaster Recovery</span>
+<span class="vendor-tag">Zerto</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 BCP Framework:</div>
+<ul class="details-list">
+<li><strong>Business Impact Analysis:</strong> Critical process identification</li>
+<li><strong>Risk Assessment:</strong> Threat identification and likelihood</li>
+<li><strong>Recovery Strategies:</strong> Alternative operating procedures</li>
+<li><strong>Plan Development:</strong> Detailed response procedures</li>
+<li><strong>Testing &amp; Maintenance:</strong> Regular drills and updates</li>
+<li><strong>Crisis Communication:</strong> Stakeholder notification plans</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">⏰ Recovery Objectives:</div>
+<ul class="details-list">
+<li><strong>RTO (Recovery Time Objective):</strong> Maximum acceptable downtime</li>
+<li><strong>RPO (Recovery Point Objective):</strong> Maximum acceptable data loss</li>
+<li><strong>MTTR (Mean Time to Recovery):</strong> Average recovery duration</li>
+<li><strong>MTBF (Mean Time Between Failures):</strong> System reliability metric</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Implementation Priorities:</div>
+<ul class="details-list">
+<li>Identify and prioritize critical business functions</li>
+<li>Establish alternative work locations and procedures</li>
+<li>Implement data backup and recovery systems</li>
+<li>Develop communication trees and contact lists</li>
+<li>Create vendor and supplier contingency agreements</li>
+<li>Schedule regular testing and plan updates</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: BCP Coordinator → Crisis Management Team → Executive Leadership</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="End User Support">
+<div aria-controls="cat-content-6" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">👥 End User Support</div>
+<div>Desktop issues, email setup, and printer troubleshooting</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-6">
+<div class="topic" data-keywords="windows desktop issues blue screen bsod startup problems performance" data-tier="Tier 1">
+<div class="topic-title">
+                            Windows Desktop Issues
+                            <span class="tier-badge tier-1">Tier 1</span>
+</div>
+<div class="topic-overview">
+                            Common desktop operating system issues affecting end user productivity and system functionality.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Windows 10</span>
+<span class="vendor-tag">Windows 11</span>
+<span class="vendor-tag">Dell</span>
+<span class="vendor-tag">HP</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>Boot issues: BSOD, startup failures, safe mode recovery</li>
+<li>Performance problems: Slow startup, high resource usage</li>
+<li>Application crashes: Software compatibility, corrupted files</li>
+<li>Driver issues: Hardware not recognized, outdated drivers</li>
+<li>Windows updates: Failed installations, rollback procedures</li>
+<li>User profile corruption: Temporary profiles, registry issues</li>
+<li>File system errors: Disk corruption, CHKDSK operations</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Computer won't start - power issues, hardware failure</li>
+<li>Slow performance - too many startup programs, malware</li>
+<li>Blue screen errors - driver conflicts, hardware problems</li>
+<li>Application crashes - corrupted installation, dependencies</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Check Windows Event Viewer for error messages</li>
+<li>Run System File Checker (sfc /scannow)</li>
+<li>Use Performance Monitor to identify resource usage</li>
+<li>Boot from Windows Recovery Environment if needed</li>
+<li>Test in Safe Mode to isolate software issues</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Diagnostic Commands:</div>
+<div class="command-box">
+                                sfc /scannow - System file checker<br/>
+                                chkdsk C: /f - Check disk for errors<br/>
+                                msconfig - System configuration utility<br/>
+                                eventvwr - Event Viewer for error logs
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Desktop Support → Systems Team → Hardware 
+Vendor</div>
+</div>
+</div>
+<div class="topic" data-keywords="email outlook configuration imap pop3 smtp setup" data-tier="Tier 1">
+<div class="topic-title">
+                            Email Client Configuration
+                            <span class="tier-badge tier-1">Tier 1</span>
+</div>
+<div class="topic-overview">
+                            Setting up and troubleshooting email clients for various email services and protocols.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Microsoft Outlook</span>
+<span class="vendor-tag">Apple Mail</span>
+<span class="vendor-tag">Thunderbird</span>
+<span class="vendor-tag">Gmail</span>
+<span class="vendor-tag">Exchange</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>IMAP vs POP3: Server-side vs client-side email storage</li>
+<li>SMTP configuration: Outgoing mail server settings</li>
+<li>Port numbers: 993 (IMAP SSL), 995 (POP3 SSL), 587 (SMTP)</li>
+<li>Authentication: Modern auth, app passwords, OAuth</li>
+<li>SSL/TLS encryption: Secure email transmission</li>
+<li>Autodiscover: Automatic Exchange configuration</li>
+<li>Profile creation: New user setup and migration</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Can't send emails - SMTP server configuration wrong</li>
+<li>Emails not syncing - IMAP folder subscription issues</li>
+<li>Authentication failures - wrong credentials, 2FA issues</li>
+<li>Large mailbox slow performance - PST file corruption</li>
+<li>Missing emails - accidentally deleted, wrong folder</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Test email settings with webmail first</li>
+<li>Verify server settings and port numbers</li>
+<li>Check firewall and antivirus email scanning</li>
+<li>Recreate email profile if corruption suspected</li>
+<li>Use email provider's configuration guides</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Common Ports:</div>
+<div class="command-box">
+                                IMAP: 143 (993 SSL)<br/>
+                                POP3: 110 (995 SSL)<br/>
+                                SMTP: 25, 587, 465<br/>
+                                Exchange: 443 (HTTPS)
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Email Administrator → Messaging Team → Email Provider</div>
+</div>
+</div>
+<div class="topic" data-keywords="printer setup network printer driver spooler print queue" data-tier="Tier 1">
+<div class="topic-title">
+                            Printer and Scanning Issues
+                            <span class="tier-badge tier-1">Tier 1</span>
+</div>
+<div class="topic-overview">
+                            Network and local printer setup, troubleshooting print quality, and scanning functionality.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">HP</span>
+<span class="vendor-tag">Canon</span>
+<span class="vendor-tag">Epson</span>
+<span class="vendor-tag">Brother</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>Print spooler service: Windows printing subsystem</li>
+<li>Driver installation: Manufacturer-specific software</li>
+<li>Network printing: IP addresses, print servers</li>
+<li>Print queues: Managing stuck print jobs</li>
+<li>Paper handling: Trays, sizes, orientation settings</li>
+<li>Toner/ink levels: Replacement and calibration</li>
+<li>Scanning software: OCR, file formats, destinations</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Printer not found - network connectivity, driver issues</li>
+<li>Print jobs stuck in queue - spooler problems</li>
+<li>Poor print quality - low toner, dirty components</li>
+<li>Can't scan to email - SMTP configuration, file size</li>
+<li>Wrong paper size/orientation - driver settings</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Restart print spooler service if jobs are stuck</li>
+<li>Check printer IP address and network connectivity</li>
+<li>Update or reinstall printer drivers</li>
+<li>Clean print heads and calibrate if print quality poor</li>
+<li>Verify scanning destinations and file size limits</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting Commands:</div>
+<div class="command-box">
+                                net stop spooler &amp;&amp; net start spooler - Restart spooler<br/>
+                                ping [printer-ip] - Test connectivity<br/>
+                                lpstat -p - Linux: Check printer status<br/>
+                                rundll32 printui.dll,PrintUIEntry /? - Windows printer utility
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Hardware Support → Facilities → Printer Vendor</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="Hardware &amp; Infrastructure">
+<div aria-controls="cat-content-7" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">🔧 Hardware &amp; Infrastructure</div>
+<div>Server hardware, storage systems, and physical infrastructure</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-7">
+<div class="topic" data-keywords="server hardware raid memory power supply cooling dell hp cisco" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Server Hardware
+                            <span class="tier-badge tier-3">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Physical server components, monitoring, maintenance, and failure diagnosis for enterprise hardware.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Dell PowerEdge</span>
+<span class="vendor-tag">HP ProLiant</span>
+<span class="vendor-tag">Cisco UCS</span>
+<span class="vendor-tag">Lenovo ThinkSystem</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>RAID configurations: 0, 1, 5, 6, 10 for redundancy and performance</li>
+<li>Memory modules: ECC RAM, memory banks, error detection</li>
+<li>Power supplies: Redundant PSUs, power consumption monitoring</li>
+<li>Cooling systems: Fans, temperature monitoring, thermal management</li>
+<li>Network interfaces: Bonding, teaming, bandwidth allocation</li>
+<li>Storage controllers: SAS, SATA, NVMe interface management</li>
+<li>Remote management: iDRAC, iLO, IPMI for out-of-band access</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Server won't boot - power supply failure, memory errors</li>
+<li>High temperatures - fan failure, blocked airflow</li>
+<li>Disk failures - RAID degradation, predictive failure alerts</li>
+<li>Memory errors - ECC corrections, module failures</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Check system event logs and hardware monitoring</li>
+<li>Test memory modules individually if memory errors</li>
+<li>Monitor RAID status and replace failed drives promptly</li>
+<li>Verify power connections and PSU status LEDs</li>
+<li>Use remote management tools for out-of-band diagnosis</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Hardware Monitoring:</div>
+<div class="command-box">
+                                ipmitool sensor list - Check sensors<br/>
+                                racadm getsysinfo - Dell: System info<br/>
+                                hponcfg -w config.xml - HP: iLO config<br/>
+                                dmidecode -t memory - Memory information
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Hardware Team → Data Center Operations → Vendor Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="storage san nas netapp emc fiber channel iscsi raid" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Storage Systems
+                            <span class="tier-badge tier-3">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Enterprise storage arrays providing high-performance, redundant data storage for critical applications.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">NetApp</span>
+<span class="vendor-tag">EMC/Dell</span>
+<span class="vendor-tag">Pure Storage</span>
+<span class="vendor-tag">HPE 3PAR</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Key Points:</div>
+<ul class="details-list">
+<li>SAN vs NAS: Block-level vs file-level storage access</li>
+<li>Fiber Channel: High-speed storage networking protocol</li>
+<li>iSCSI: IP-based storage area networking</li>
+<li>Snapshots: Point-in-time copies for backup and recovery</li>
+<li>Replication: Synchronous and asynchronous data copying</li>
+<li>Thin provisioning: Efficient storage space allocation</li>
+<li>Performance tiers: SSD, SAS, SATA storage optimization</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Storage performance degradation - high latency, IOPS limits</li>
+<li>Capacity alerts - running out of space, thin provisioning</li>
+<li>Replication failures - network issues, configuration problems</li>
+<li>Path failures - multipathing, HBA driver issues</li>
+<li>Snapshot space exhaustion - retention policies, cleanup</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Troubleshooting:</div>
+<ul class="details-list">
+<li>Monitor storage performance metrics and alerts</li>
+<li>Check multipathing configuration and path status</li>
+<li>Verify network connectivity for iSCSI and replication</li>
+<li>Review capacity utilization and growth trends</li>
+<li>Test failover procedures and path redundancy</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Storage Commands:</div>
+<div class="command-box">
+                                multipath -ll - Linux: Check multipath<br/>
+                                iscsiadm -m session - iSCSI sessions<br/>
+                                lsblk - List block devices<br/>
+                                iostat -x 1 - I/O statistics
+                            </div>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Storage Administrator → Infrastructure Architecture → Storage Vendor</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="Backup &amp; Recovery">
+<div aria-controls="cat-content-8" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">💾 Backup &amp; Recovery</div>
+<div>Data protection, disaster recovery, and backup systems</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-8">
+<div class="topic" data-keywords="veeam backup restore disaster recovery rpo rto" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Backup Solutions
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Enterprise backup and recovery solutions protecting against data loss and ensuring business continuity.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">Veeam</span>
+<span class="vendor-tag">Commvault</span>
+<span class="vendor-tag">Acronis</span>
+<span class="vendor-tag">Veritas NetBackup</span>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Backup job failures - storage space, permissions, connectivity</li>
+<li>Slow backup performance - network bandwidth, deduplication</li>
+<li>Restore failures - corrupted backups, missing files</li>
+<li>Retention policy issues - backups deleted too early/late</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Key Concepts:</div>
+<ul class="details-list">
+<li>RPO (Recovery Point Objective) - Maximum acceptable data loss</li>
+<li>RTO (Recovery Time Objective) - Maximum acceptable downtime</li>
+<li>3-2-1 Rule: 3 copies, 2 different media, 1 offsite</li>
+<li>Full, Incremental, Differential backup types</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Backup Administrator → Infrastructure Team → Vendor Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="disaster recovery dr failover business continuity drills testing" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Disaster Recovery
+                            <span class="tier-badge tier-3">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Comprehensive planning and procedures for recovering IT infrastructure after disasters or major incidents.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">VMware SRM</span>
+<span class="vendor-tag">Azure Site Recovery</span>
+<span class="vendor-tag">AWS Disaster Recovery</span>
+<span class="vendor-tag">Zerto</span>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Common Issues:</div>
+<ul class="details-list">
+<li>Failover procedures not tested - outdated documentation</li>
+<li>Network connectivity issues - routing, DNS problems</li>
+<li>Data synchronization failures - replication lag, conflicts</li>
+<li>Application dependencies - service startup order</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 DR Best Practices:</div>
+<ul class="details-list">
+<li>Regular DR testing and documentation updates</li>
+<li>Clear escalation procedures and contact lists</li>
+<li>Automated failover where possible</li>
+<li>Communication plans for stakeholders</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: DR Coordinator → Business Continuity Team → Executive Leadership</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="Commands &amp; Tools">
+<div aria-controls="cat-content-9" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">⚙️ Commands &amp; Tools</div>
+<div>Essential commands, utilities, and diagnostic tools</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-9">
+<div class="topic" data-keywords="windows commands cmd powershell diagnostic tools" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Windows Commands
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Essential Windows command-line tools for troubleshooting and system administration.
+                        </div>
+<div class="details-section">
+<div class="details-title">🔧 Network Commands:</div>
+<div class="command-box">
+                                ipconfig /all - Network configuration<br/>
+                                ping google.com - Test connectivity<br/>
+                                nslookup domain.com - DNS lookup<br/>
+                                tracert 8.8.8.8 - Trace route<br/>
+                                netstat -an - Network connections<br/>
+                                arp -a - ARP table
+                            </div>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 System Commands:</div>
+<div class="command-box">
+                                sfc /scannow - System file checker<br/>
+                                chkdsk C: /f - Check disk<br/>
+                                msconfig - System configuration<br/>
+                                tasklist - Running processes<br/>
+                                services.msc - Windows services<br/>
+                                eventvwr - Event Viewer
+                            </div>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 PowerShell Commands:</div>
+<div class="command-box">
+                                Get-Process - List processes<br/>
+                                Get-Service - List services<br/>
+                                Get-EventLog System -Newest 50 - Recent events<br/>
+                                Test-NetConnection server -Port 80 - Test connectivity<br/>
+                                Get-WmiObject Win32_LogicalDisk - Disk usage
+                                Get-WmiObject Win32_LogicalDisk - Disk usage
+                            </div>
+</div>
+</div>
+<div class="topic" data-keywords="linux commands bash shell diagnostic utilities" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Linux Commands
+                            <span class="tier-badge tier-2">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Essential Linux command-line tools for system administration and troubleshooting.
+                        </div>
+<div class="details-section">
+<div class="details-title">🔧 System Information:</div>
+<div class="command-box">
+                                uname -a - System information<br/>
+                                df -h - Disk usage<br/>
+                                free -h - Memory usage<br/>
+                                top - Process monitor<br/>
+                                ps aux - Process list<br/>
+                                lscpu - CPU information
+                            </div>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Network Commands:</div>
+<div class="command-box">
+                                ifconfig - Network interfaces<br/>
+                                netstat -tuln - Network connections<br/>
+                                ss -tuln - Socket statistics<br/>
+                                ping -c 4 google.com - Test connectivity<br/>
+                                dig domain.com - DNS lookup<br/>
+                                wget/curl - HTTP requests
+                            </div>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 File System:</div>
+<div class="command-box">
+                                ls -la - List files with permissions<br/>
+                                chmod 755 file - Change permissions<br/>
+                                chown user:group file - Change ownership<br/>
+                                find / -name "filename" - Find files<br/>
+                                tail -f /var/log/messages - Monitor logs<br/>
+                                grep "error" /var/log/syslog - Search logs
+                            </div>
+</div>
+</div>
+<div class="topic" data-keywords="diagnostic tools remote access monitoring utilities" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Essential IT Tools
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Must-have software tools for IT support professionals across all tiers.
+                        </div>
+<div class="details-section">
+<div class="details-title">🔧 Remote Access Tools:</div>
+<ul class="details-list">
+<li>TeamViewer - Cross-platform remote desktop</li>
+<li>RDP (Remote Desktop) - Windows remote access</li>
+<li>SSH - Secure shell for Linux/Unix</li>
+<li>VNC - Virtual Network Computing</li>
+<li>Chrome Remote Desktop - Browser-based</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Network Tools:</div>
+<ul class="details-list">
+<li>Wireshark - Network protocol analyzer</li>
+<li>Nmap - Network discovery and security auditing</li>
+<li>PuTTY - SSH and telnet client</li>
+<li>Advanced IP Scanner - Network scanner</li>
+<li>WiFi Analyzer - Wireless network analysis</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 System Monitoring:</div>
+<ul class="details-list">
+<li>Process Monitor - Real-time file system monitoring</li>
+<li>Performance Monitor - Windows performance counters</li>
+<li>Resource Monitor - Real-time system resource usage</li>
+<li>CrystalDiskInfo - Hard drive health monitoring</li>
+<li>HWiNFO - Hardware information and monitoring</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="SOPs &amp; Procedures">
+<div aria-controls="cat-content-10" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">📋 SOPs &amp; Procedures</div>
+<div>Standard Operating Procedures and troubleshooting workflows</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-10">
+<div class="topic" data-keywords="password reset sop procedure identity verification security" data-tier="Tier 1">
+<div class="topic-title">
+                            Password Reset SOP
+                            <span class="tier-badge tier-1">Tier 1</span>
+</div>
+<div class="topic-overview">
+                            Standard procedure for securely resetting user passwords while maintaining security protocols.
+                        </div>
+<div class="details-section">
+<div class="details-title">🔒 Identity Verification Required:</div>
+<ul class="details-list">
+<li>Full name and employee ID number</li>
+<li>Department and direct manager name</li>
+<li>Last 4 digits of phone number on file</li>
+<li>Security questions (if configured)</li>
+<li>Recent password change date (if applicable)</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Reset Procedure:</div>
+<ul class="details-list">
+<li>1. Verify identity using at least 2 methods above</li>
+<li>2. Generate secure temporary password</li>
+<li>3. Set account to force password change at next login</li>
+<li>4. Communicate new password securely (never via email)</li>
+<li>5. Document action in ticket system with verification method</li>
+<li>6. Follow up within 1 hour to ensure successful login</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">⚠️ Escalate if: Unable to verify identity, suspected security breach, executive-level account</div>
+</div>
+</div>
+<div class="topic" data-keywords="incident response security breach malware procedure" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Security Incident Response
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Immediate response procedures for security incidents, malware infections, and suspected breaches.
+                        </div>
+<div class="details-section">
+<div class="details-title">🚨 Immediate Actions (First 5 Minutes):</div>
+<ul class="details-list">
+<li>1. ISOLATE - Disconnect affected system from network</li>
+<li>2. PRESERVE - Do not shut down, keep evidence intact</li>
+<li>3. ESCALATE - Immediately notify Security/SOC team</li>
+<li>4. DOCUMENT - Note time, symptoms, user actions</li>
+<li>5. COMMUNICATE - Inform affected user, manager if needed</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Information to Collect:</div>
+<ul class="details-list">
+<li>What was the user doing when incident occurred?</li>
+<li>Any suspicious emails, downloads, or websites?</li>
+<li>Error messages or unusual system behavior?</li>
+<li>Network drives or shared resources accessed?</li>
+<li>Timeline of events and symptoms observed</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 IMMEDIATE Escalation: SOC Team ext. 9999 → CISO → Legal/Compliance (if data breach suspected)</div>
+</div>
+</div>
+<div class="topic" data-keywords="troubleshooting methodology systematic approach problem solving" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Systematic Troubleshooting Method
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Structured approach to problem-solving that ensures consistent and effective troubleshooting.
+                        </div>
+<div class="details-section">
+<div class="details-title">🔍 The 8-Step Process:</div>
+<ul class="details-list">
+<li>1. IDENTIFY - Clearly define the problem</li>
+<li>2. REPRODUCE - Can you recreate the issue?</li>
+<li>3. ISOLATE - Is it user-specific, system-specific, or widespread?</li>
+<li>4. RESEARCH - Check knowledge base, recent changes</li>
+<li>5. HYPOTHESIZE - Form educated guess about root cause</li>
+<li>6. TEST - Implement solution or test hypothesis</li>
+<li>7. VERIFY - Confirm problem is resolved</li>
+<li>8. DOCUMENT - Record solution for future reference</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">❓ Key Questions to Ask:</div>
+<ul class="details-list">
+<li>When did this problem start?</li>
+<li>What changed recently (updates, installations, etc.)?</li>
+<li>Does it happen consistently or intermittently?</li>
+<li>Are other users experiencing the same issue?</li>
+<li>What error messages appear (exact wording)?</li>
+</ul>
+</div>
+</div>
+<div class="topic" data-keywords="escalation procedures when to escalate handoff communication" data-tier="Tier 1-3">
+<div class="topic-title">
+                            Escalation Procedures
+                            <span class="tier-badge tier-1">Tier 1-3</span>
+</div>
+<div class="topic-overview">
+                            Guidelines for when and how to escalate issues to ensure proper resolution and communication.
+                        </div>
+<div class="details-section">
+<div class="details-title">⏰ Time-Based Escalation:</div>
+<ul class="details-list">
+<li>Tier 1: 30 minutes for standard issues, 15 minutes for urgent</li>
+<li>Tier 2: 2 hours for standard issues, 1 hour for urgent</li>
+<li>Critical/Security: Immediate escalation required</li>
+<li>VIP/Executive issues: Escalate within 15 minutes</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">📝 Escalation Handoff Checklist:</div>
+<ul class="details-list">
+<li>Detailed problem description and symptoms</li>
+<li>All troubleshooting steps attempted with results</li>
+<li>User contact information and availability</li>
+<li>Business impact and urgency level</li>
+<li>Any temporary workarounds implemented</li>
+<li>Relevant system information and error codes</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Know Your Escalation Paths: Network (ext. 2100) | Security (ext. 9999) | Infrastructure (ext. 2200)</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="Ticketing System &amp; Hygiene">
+<div aria-controls="cat-content-11" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">🎫 Ticketing System &amp; Hygiene</div>
+<div>Ticket management, documentation, and service desk best practices</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-11">
+<div class="topic" data-keywords="ticket documentation standards templates itsm service desk best practices" data-tier="Tier 1">
+<div class="topic-title">
+                            Ticket Documentation Standards
+                            <span class="tier-badge tier-1">Tier 1</span>
+</div>
+<div class="topic-overview">
+                            Proper ticket documentation ensures consistent service delivery, knowledge retention, and effective troubleshooting.
+                        </div>
+<div class="vendors">
+<span class="vendor-tag">ServiceNow</span>
+<span class="vendor-tag">Jira Service Management</span>
+<span class="vendor-tag">Remedy</span>
+<span class="vendor-tag">Cherwell</span>
+<span class="vendor-tag">Freshservice</span>
+</div>
+<div class="details-section">
+<div class="details-title">📚 Essential Ticket Fields:</div>
+<ul class="details-list">
+<li>Clear, descriptive subject line (not "Help!" or "Urgent!")</li>
+<li>Detailed problem description with exact error messages</li>
+<li>Steps to reproduce the issue consistently</li>
+<li>Business impact and affected users/systems</li>
+<li>Troubleshooting steps already attempted</li>
+<li>User contact information and preferred communication</li>
+<li>Environment details (OS, browser, location, etc.)</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Documentation Best Practices:</div>
+<ul class="details-list">
+<li>Use clear, professional language (avoid jargon with users)</li>
+<li>Include timestamps for all major actions</li>
+<li>Document what worked AND what didn't work</li>
+<li>Add screenshots or attachments when helpful</li>
+<li>Update ticket status immediately after each action</li>
+<li>Include resolution details for knowledge base</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">❌ Common Documentation Mistakes:</div>
+<ul class="details-list">
+<li>"Fixed" without explaining how or what caused it</li>
+<li>Internal jargon in user-facing comments</li>
+<li>Missing follow-up after resolution</li>
+<li>Not documenting workarounds properly</li>
+<li>Forgetting to update knowledge articles</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">💡 Remember: Good documentation today saves hours of troubleshooting tomorrow</div>
+</div>
+</div>
+<div class="topic" data-keywords="priority levels sla service level agreement response time resolution" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Priority Levels &amp; SLA Management
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Understanding priority classification and SLA requirements ensures proper resource allocation and customer satisfaction.
+                        </div>
+<div class="details-section">
+<div class="details-title">🚨 Priority Classification:</div>
+<ul class="details-list">
+<li><strong>P1 - Critical:</strong> System down, security breach, data loss</li>
+<li><strong>P2 - High:</strong> Major functionality impaired, multiple users affected</li>
+<li><strong>P3 - Medium:</strong> Minor functionality issues, single user affected</li>
+<li><strong>P4 - Low:</strong> Enhancement requests, training questions</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">⏰ Standard SLA Response Times:</div>
+<ul class="details-list">
+<li><strong>P1:</strong> 15 minutes response, 4 hours resolution target</li>
+<li><strong>P2:</strong> 1 hour response, 8 hours resolution target</li>
+<li><strong>P3:</strong> 4 hours response, 24 hours resolution target</li>
+<li><strong>P4:</strong> 1 business day response, 5 days resolution target</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 SLA Management Tips:</div>
+<ul class="details-list">
+<li>Set realistic expectations with users upfront</li>
+<li>Communicate delays before SLA breach occurs</li>
+<li>Document valid reasons for SLA extensions</li>
+<li>Track SLA performance metrics regularly</li>
+<li>Escalate proactively before deadlines</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">⚠️ Escalate P1 tickets immediately if no progress within 30 minutes</div>
+</div>
+</div>
+<div class="topic" data-keywords="ticket lifecycle workflow status management closure" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Ticket Lifecycle Management
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Proper ticket lifecycle management ensures nothing falls through the cracks and provides clear visibility.
+                        </div>
+<div class="details-section">
+<div class="details-title">🔄 Standard Ticket Statuses:</div>
+<ul class="details-list">
+<li><strong>New:</strong> Ticket created, awaiting initial review</li>
+<li><strong>Assigned:</strong> Technician assigned, work beginning</li>
+<li><strong>In Progress:</strong> Actively troubleshooting or working</li>
+<li><strong>Pending:</strong> Waiting for user response or external action</li>
+<li><strong>Resolved:</strong> Solution implemented, awaiting user confirmation</li>
+<li><strong>Closed:</strong> User confirmed resolution, ticket archived</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Status Management Rules:</div>
+<ul class="details-list">
+<li>Never leave tickets in "New" status for more than 1 hour</li>
+<li>Update status within 15 minutes of any major action</li>
+<li>Use "Pending" only when waiting for specific action</li>
+<li>Auto-close resolved tickets after 3 business days</li>
+<li>Require closure notes explaining final resolution</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">📞 Communication Schedule:</div>
+<ul class="details-list">
+<li>Acknowledge new tickets within SLA timeframe</li>
+<li>Provide progress updates every 2 hours for P1/P2</li>
+<li>Daily updates for P3 tickets in progress</li>
+<li>Proactive communication when delays occur</li>
+<li>Follow up 24 hours after resolution</li>
+</ul>
+</div>
+</div>
+<div class="topic" data-keywords="metrics kpi reporting dashboard performance analytics" data-tier="Tier 1-3">
+<div class="topic-title">
+                            Metrics &amp; Performance Reporting
+                            <span class="tier-badge tier-2">Tier 1-3</span>
+</div>
+<div class="topic-overview">
+                            Tracking key metrics helps identify trends, improve processes, and demonstrate service value.
+                        </div>
+<div class="details-section">
+<div class="details-title">📊 Essential Service Desk Metrics:</div>
+<ul class="details-list">
+<li><strong>First Call Resolution (FCR):</strong> Target 70-80%</li>
+<li><strong>Mean Time to Resolution (MTTR):</strong> Average fix time</li>
+<li><strong>SLA Compliance:</strong> Target 95%+ for all priorities</li>
+<li><strong>Customer Satisfaction (CSAT):</strong> Target 4.0+ out of 5.0</li>
+<li><strong>Escalation Rate:</strong> Percentage escalated to higher tiers</li>
+<li><strong>Repeat Tickets:</strong> Same issue within 7 days</li>
+<li><strong>Ticket Volume Trends:</strong> Daily/weekly/monthly patterns</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Performance Improvement Actions:</div>
+<ul class="details-list">
+<li>Identify top 10 recurring issues for process improvement</li>
+<li>Analyze escalation patterns to identify training needs</li>
+<li>Review low CSAT scores for service improvements</li>
+<li>Track knowledge article usage and effectiveness</li>
+<li>Monitor agent workload distribution</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">📈 Reporting Schedule:</div>
+<ul class="details-list">
+<li><strong>Daily:</strong> SLA breaches, critical tickets, volume</li>
+<li><strong>Weekly:</strong> Team performance, trend analysis</li>
+<li><strong>Monthly:</strong> Comprehensive service review</li>
+<li><strong>Quarterly:</strong> Strategic improvements and planning</li>
+</ul>
+</div>
+</div>
+<div class="topic" data-keywords="knowledge management articles kb maintenance documentation" data-tier="Tier 2-3">
+<div class="topic-title">
+                            Knowledge Base Maintenance
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Maintaining an accurate, searchable knowledge base improves resolution times and consistency.
+                        </div>
+<div class="details-section">
+<div class="details-title">📚 Knowledge Article Standards:</div>
+<ul class="details-list">
+<li>Clear, searchable titles with key terms</li>
+<li>Structured format: Problem, Cause, Solution</li>
+<li>Step-by-step instructions with screenshots</li>
+<li>Applicable platforms and versions listed</li>
+<li>Last reviewed date and owner assigned</li>
+<li>Related articles linked for reference</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Maintenance Process:</div>
+<ul class="details-list">
+<li>Create articles from tickets with 3+ occurrences</li>
+<li>Review and update articles quarterly</li>
+<li>Archive outdated articles (mark as historical)</li>
+<li>Track article usage and effectiveness</li>
+<li>Encourage team contributions and feedback</li>
+<li>Regular content audits for accuracy</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">💡 Rule: If you solve it twice, document it. If you solve it three times, create a KB article.</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="Soft Skills &amp; Leadership">
+<div aria-controls="cat-content-12" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">🤝 Soft Skills &amp; Leadership</div>
+<div>Communication, leadership, and professional development</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-12">
+<div class="topic" data-keywords="customer service communication active listening empathy" data-tier="Tier 1">
+<div class="topic-title">
+                            Tier 1: Customer Service Excellence
+                            <span class="tier-badge tier-1">Tier 1</span>
+</div>
+<div class="topic-overview">
+                            Essential soft skills for front-line IT support agents to provide excellent customer service.
+                        </div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">🎯 Active Listening Techniques:</div>
+<ul class="details-list">
+<li>Let the user finish speaking before responding</li>
+<li>Repeat back what you heard to confirm understanding</li>
+<li>Ask clarifying questions to get complete information</li>
+<li>Take notes while the user is speaking</li>
+<li>Acknowledge their frustration and show empathy</li>
+</ul>
+</div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">💬 Professional Communication:</div>
+<ul class="details-list">
+<li>Use positive language: "I can help you with that"</li>
+<li>Avoid jargon: Explain technical terms in simple language</li>
+<li>Set realistic expectations about resolution time</li>
+<li>Keep users informed of progress every 15-30 minutes</li>
+<li>Always thank users for their patience</li>
+</ul>
+</div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">😤 De-escalation Strategies:</div>
+<ul class="details-list">
+<li>Stay calm and speak in a steady, lower tone</li>
+<li>Acknowledge their feelings: "I understand your frustration"</li>
+<li>Focus on what you CAN do, not what you can't</li>
+<li>Offer alternatives and explain next steps clearly</li>
+<li>Know when to escalate to a supervisor</li>
+</ul>
+</div>
+</div>
+<div class="topic" data-keywords="technical leadership mentoring tier 1 support knowledge sharing" data-tier="Tier 2">
+<div class="topic-title">
+                            Tier 2: Technical Leadership
+                            <span class="tier-badge tier-2">Tier 2</span>
+</div>
+<div class="topic-overview">
+                            Leadership skills for senior technicians who mentor Tier 1 staff and handle complex issues.
+                        </div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">👨‍🏫 Mentoring Tier 1 Staff:</div>
+<ul class="details-list">
+<li>Provide constructive feedback, not just criticism</li>
+<li>Share knowledge through informal training sessions</li>
+<li>Be available for questions and guidance</li>
+<li>Recognize and celebrate their successes</li>
+<li>Help them develop troubleshooting methodology</li>
+</ul>
+</div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">🔄 Knowledge Transfer:</div>
+<ul class="details-list">
+<li>Document complex solutions for future reference</li>
+<li>Create simple guides for common Tier 1 issues</li>
+<li>Conduct brief training sessions on new technologies</li>
+<li>Share lessons learned from escalated tickets</li>
+<li>Encourage questions and create a learning environment</li>
+</ul>
+</div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">🎯 Priority Management:</div>
+<ul class="details-list">
+<li>Triage multiple issues effectively</li>
+<li>Communicate realistic timelines to stakeholders</li>
+<li>Balance urgent issues with planned work</li>
+<li>Know when to push back on unrealistic demands</li>
+<li>Keep management informed of resource constraints</li>
+</ul>
+</div>
+</div>
+<div class="topic" data-keywords="strategic thinking project management architecture decisions" data-tier="Tier 3">
+<div class="topic-title">
+                            Tier 3: Strategic Technical Leadership
+                            <span class="tier-badge tier-3">Tier 3</span>
+</div>
+<div class="topic-overview">
+                            Advanced leadership skills for senior engineers who make architectural decisions and drive technical strategy.
+                        </div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">🏗️ Architectural Thinking:</div>
+<ul class="details-list">
+<li>Consider long-term implications of technical decisions</li>
+<li>Balance technical excellence with business needs</li>
+<li>Design solutions that scale with organizational growth</li>
+<li>Evaluate emerging technologies for potential adoption</li>
+<li>Create technical roadmaps aligned with business strategy</li>
+</ul>
+</div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">👥 Cross-functional Collaboration:</div>
+<ul class="details-list">
+<li>Communicate technical concepts to non-technical stakeholders</li>
+<li>Build relationships with other department leaders</li>
+<li>Participate in business planning and budget discussions</li>
+<li>Translate business requirements into technical solutions</li>
+<li>Advocate for IT needs at the executive level</li>
+</ul>
+</div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">📈 Continuous Improvement:</div>
+<ul class="details-list">
+<li>Analyze trends and metrics to identify improvement opportunities</li>
+<li>Implement process improvements across the IT organization</li>
+<li>Foster a culture of learning and innovation</li>
+<li>Stay current with industry best practices</li>
+<li>Drive standardization and automation initiatives</li>
+</ul>
+</div>
+</div>
+<div class="topic" data-keywords="it management team leadership communication strategy" data-tier="Leadership">
+<div class="topic-title">
+                            IT Leadership &amp; Management
+                            <span class="tier-badge tier-3">Leadership</span>
+</div>
+<div class="topic-overview">
+                            Leadership and management skills for IT supervisors, managers, and directors.
+                        </div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">👑 Team Leadership:</div>
+<ul class="details-list">
+<li>Set clear expectations and provide regular feedback</li>
+<li>Develop individual career paths for team members</li>
+<li>Create a positive and inclusive team culture</li>
+<li>Handle conflicts professionally and promptly</li>
+<li>Recognize and reward good performance</li>
+</ul>
+</div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">💼 Business Acumen:</div>
+<ul class="details-list">
+<li>Understand how IT supports business objectives</li>
+<li>Prepare and manage IT budgets effectively</li>
+<li>Measure and report on IT performance metrics</li>
+<li>Make data-driven decisions about technology investments</li>
+<li>Communicate IT value to executive leadership</li>
+</ul>
+</div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">🎯 Strategic Planning:</div>
+<ul class="details-list">
+<li>Develop long-term IT strategy aligned with business goals</li>
+<li>Plan for technology refresh cycles and upgrades</li>
+<li>Assess and manage IT risks and security threats</li>
+<li>Build vendor relationships and manage contracts</li>
+<li>Lead organizational change and transformation initiatives</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="Pre-Escalation Checklist">
+<div aria-controls="cat-content-13" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">✅ Pre-Escalation Checklist</div>
+<div>Essential questions and steps before escalating tickets</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-13">
+<div class="topic" data-keywords="escalation checklist questions tier 1 troubleshooting verification" data-tier="Tier 1">
+<div class="topic-title">
+                            Tier 1 → Tier 2 Escalation Checklist
+                            <span class="tier-badge tier-1">Tier 1</span>
+</div>
+<div class="topic-overview">
+                            Complete this checklist before escalating any ticket to Tier 2. Ensures all basic troubleshooting is completed.
+                        </div>
+<div class="details-section">
+<div class="details-title">✅ Basic Information Gathered:</div>
+<ul class="details-list">
+<li>☐ User's full name, employee ID, and contact information</li>
+<li>☐ Exact error message (screenshot if possible)</li>
+<li>☐ When did the issue start? (specific date/time)</li>
+<li>☐ What was the user doing when it occurred?</li>
+<li>☐ Does it happen consistently or intermittently?</li>
+<li>☐ Are other users experiencing the same issue?</li>
+<li>☐ What device/OS version is being used?</li>
+<li>☐ Has this worked before? When did it last work?</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">✅ Troubleshooting Steps Completed:</div>
+<ul class="details-list">
+<li>☐ Restarted the affected application</li>
+<li>☐ Restarted the computer/device</li>
+<li>☐ Tested with different user account (if applicable)</li>
+<li>☐ Tested on different device/browser</li>
+<li>☐ Checked if others are affected</li>
+<li>☐ Verified network connectivity (ping, traceroute)</li>
+<li>☐ Checked for recent updates or changes</li>
+<li>☐ Searched knowledge base for similar issues</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">✅ Before Network Team Escalation:</div>
+<ul class="details-list">
+<li>☐ Confirmed it's network-related (not application or user error)</li>
+<li>☐ Tested network connectivity: ping, nslookup, traceroute</li>
+<li>☐ Checked if issue is location-specific or widespread</li>
+<li>☐ Verified cable connections and link lights</li>
+<li>☐ Tested with ethernet vs. WiFi</li>
+<li>☐ Confirmed DHCP/IP configuration</li>
+<li>☐ Documented specific network symptoms</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">✅ Before Server Team Escalation:</div>
+<ul class="details-list">
+<li>☐ Confirmed server/service is actually down (not client-side)</li>
+<li>☐ Multiple users affected (not isolated to one user)</li>
+<li>☐ Checked server status page or monitoring alerts</li>
+<li>☐ Tested access from different locations/networks</li>
+<li>☐ Verified authentication credentials are correct</li>
+<li>☐ Documented specific server error messages</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">⚠️ STOP: If you can't check all applicable boxes, continue troubleshooting before escalating!</div>
+</div>
+</div>
+<div class="topic" data-keywords="decision tree troubleshooting flowchart routing tickets" data-tier="Tier 1-2">
+<div class="topic-title">
+                            Ticket Routing Decision Tree
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Follow this decision tree to determine the correct team for escalation.
+                        </div>
+<div class="details-section">
+<div class="details-title">🔄 Network Issues Decision Path:</div>
+<ul class="details-list">
+<li><strong>Can't connect to internet/intranet sites?</strong> → Check local network → Network Team</li>
+<li><strong>Slow network performance?</strong> → Test speed from multiple locations → Network Team</li>
+<li><strong>VPN connection issues?</strong> → Test without VPN → Network/Security Team</li>
+<li><strong>Printer network issues?</strong> → Ping printer IP → Network Team</li>
+<li><strong>File share access problems?</strong> → Test with UNC path → Server Team</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🖥️ Server/Application Issues Decision Path:</div>
+<ul class="details-list">
+<li><strong>Application won't start?</strong> → Test on different device → Applications Team</li>
+<li><strong>Database connection errors?</strong> → Check with other users → Database Team</li>
+<li><strong>Email server issues?</strong> → Test webmail access → Email/Exchange Team</li>
+<li><strong>File server unavailable?</strong> → Ping server IP → Server Team</li>
+<li><strong>Login/authentication problems?</strong> → Test password reset → Identity/AD Team</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔒 Security Issues Decision Path:</div>
+<ul class="details-list">
+<li><strong>Suspicious activity/malware?</strong> → Isolate immediately → Security Team</li>
+<li><strong>Account compromise suspected?</strong> → Lock account → Security Team</li>
+<li><strong>Phishing email received?</strong> → Forward to → Security Team</li>
+<li><strong>Access denied errors?</strong> → Check user permissions → Identity Team</li>
+<li><strong>Certificate errors?</strong> → Check cert validity → Security/PKI Team</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🔧 Hardware Issues Decision Path:</div>
+<ul class="details-list">
+<li><strong>Computer won't boot?</strong> → Check power/cables → Desktop Support</li>
+<li><strong>Server hardware alerts?</strong> → Check server health → Infrastructure Team</li>
+<li><strong>Printer hardware issues?</strong> → Check error codes → Facilities/Hardware</li>
+<li><strong>Monitor/peripheral issues?</strong> → Test with different device → Desktop Support</li>
+<li><strong>Performance issues?</strong> → Check Task Manager → Desktop Support</li>
+</ul>
+</div>
+</div>
+<div class="topic" data-keywords="questions troubleshooting user interview problem solving" data-tier="Tier 1">
+<div class="topic-title">
+                            Essential Troubleshooting Questions
+                            <span class="tier-badge tier-1">Tier 1</span>
+</div>
+<div class="topic-overview">
+                            Comprehensive list of questions to ask users to gather complete information for effective troubleshooting.
+                        </div>
+<div class="details-section">
+<div class="details-title">❓ Initial Problem Assessment:</div>
+<ul class="details-list">
+<li><strong>"Can you describe exactly what happens when you try to [action]?"</strong></li>
+<li><strong>"What were you expecting to happen instead?"</strong></li>
+<li><strong>"Can you show me the exact steps you're taking?"</strong></li>
+<li><strong>"Are you seeing any error messages? Can you read them to me?"</strong></li>
+<li><strong>"When did you first notice this problem?"</strong></li>
+<li><strong>"Was it working correctly before? When did it last work?"</strong></li>
+<li><strong>"Has anything changed recently? Updates, new software, etc.?"</strong></li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">❓ Scope and Environment:</div>
+<ul class="details-list">
+<li><strong>"Does this happen every time you try, or only sometimes?"</strong></li>
+<li><strong>"Are you the only one experiencing this, or are others affected too?"</strong></li>
+<li><strong>"What device are you using? (Computer, phone, tablet)"</strong></li>
+<li><strong>"What operating system and version?"</strong></li>
+<li><strong>"Which browser are you using? Have you tried a different one?"</strong></li>
+<li><strong>"Are you connected to the office network or working remotely?"</strong></li>
+<li><strong>"Are you using VPN? Does it work without VPN?"</strong></li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">❓ Application-Specific Questions:</div>
+<ul class="details-list">
+<li><strong>"What version of [application] are you using?"</strong></li>
+<li><strong>"Can you access [application] from a different device?"</strong></li>
+<li><strong>"Have you tried logging out and back in?"</strong></li>
+<li><strong>"Are you able to use other similar applications?"</strong></li>
+<li><strong>"What was the last thing you were doing before this happened?"</strong></li>
+<li><strong>"Have you tried using the web version instead of the desktop app?"</strong></li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">❓ Network-Related Questions:</div>
+<ul class="details-list">
+<li><strong>"Can you access other websites/applications normally?"</strong></li>
+<li><strong>"Are you connected via ethernet cable or WiFi?"</strong></li>
+<li><strong>"Have you tried connecting to a different network?"</strong></li>
+<li><strong>"Is your internet connection working for other activities?"</strong></li>
+<li><strong>"Are you behind a firewall or proxy?"</strong></li>
+</ul>
+</div>
+<div class="soft-skills-box">
+<div class="soft-skills-title">💬 Communication Tips:</div>
+<ul class="details-list">
+<li>Ask one question at a time to avoid overwhelming the user</li>
+<li>Use simple language and avoid technical jargon</li>
+<li>Repeat back what you heard to confirm understanding</li>
+<li>Be patient - users may not know technical terms</li>
+<li>Ask for screenshots when verbal descriptions are unclear</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="Team Responsibilities &amp; Scope">
+<div aria-controls="cat-content-14" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">👥 Team Responsibilities &amp; Scope</div>
+<div>What each IT support team handles and when to engage them</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-14">
+<div class="topic" data-keywords="tier 1 help desk responsibilities scope password reset basic support" data-tier="Tier 1">
+<div class="topic-title">
+                            Tier 1 Help Desk Scope
+                            <span class="tier-badge tier-1">Tier 1</span>
+</div>
+<div class="topic-overview">
+                            First line of support handling basic user issues and initial troubleshooting.
+                        </div>
+<div class="details-section">
+<div class="details-title">✅ Tier 1 Handles:</div>
+<ul class="details-list">
+<li><strong>Password Resets:</strong> Domain, email, application passwords</li>
+<li><strong>Account Unlocks:</strong> AD accounts, application accounts</li>
+<li><strong>Basic Email Issues:</strong> Outlook configuration, send/receive problems</li>
+<li><strong>Printer Issues:</strong> Driver installation, basic troubleshooting</li>
+<li><strong>Software Installation:</strong> Standard approved applications</li>
+<li><strong>Basic Network:</strong> IP configuration, WiFi connection</li>
+<li><strong>Hardware Support:</strong> Peripheral setup, basic troubleshooting</li>
+<li><strong>User Training:</strong> Basic application usage</li>
+<li><strong>Ticket Documentation:</strong> Initial triage and information gathering</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">⏱️ Tier 1 Time Limits:</div>
+<ul class="details-list">
+<li><strong>Standard Issues:</strong> 30 minutes maximum before escalation</li>
+<li><strong>Urgent Issues:</strong> 15 minutes maximum before escalation</li>
+<li><strong>Critical Issues:</strong> Immediate escalation after initial assessment</li>
+<li><strong>Security Issues:</strong> Immediate escalation to Security team</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">❌ Tier 1 Does NOT Handle:</div>
+<ul class="details-list">
+<li>Server administration or configuration</li>
+<li>Network infrastructure changes</li>
+<li>Complex application troubleshooting</li>
+<li>Security incident response</li>
+<li>Database administration</li>
+<li>Advanced hardware repairs</li>
+<li>Custom application development</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: When stuck or time limit reached → Tier 2</div>
+</div>
+</div>
+<div class="topic" data-keywords="tier 2 advanced support complex issues troubleshooting server applications" data-tier="Tier 2">
+<div class="topic-title">
+                            Tier 2 Advanced Support Scope
+                            <span class="tier-badge tier-2">Tier 2</span>
+</div>
+<div class="topic-overview">
+                            Advanced technical support for complex issues that require deeper expertise.
+                        </div>
+<div class="details-section">
+<div class="details-title">✅ Tier 2 Handles:</div>
+<ul class="details-list">
+<li><strong>Complex Application Issues:</strong> Advanced troubleshooting, configuration</li>
+<li><strong>Active Directory:</strong> Group Policy, trust relationships, replication</li>
+<li><strong>Email Systems:</strong> Exchange troubleshooting, mail flow issues</li>
+<li><strong>Network Troubleshooting:</strong> VLAN, routing, DNS issues</li>
+<li><strong>Server Issues:</strong> Windows/Linux server troubleshooting</li>
+<li><strong>Virtualization:</strong> VM issues, resource allocation</li>
+<li><strong>Database Connectivity:</strong> Connection strings, permissions</li>
+<li><strong>Cloud Services:</strong> Microsoft 365, Azure basic configuration</li>
+<li><strong>Advanced Security:</strong> Certificate issues, authentication problems</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">⏱️ Tier 2 Time Limits:</div>
+<ul class="details-list">
+<li><strong>Standard Issues:</strong> 2 hours maximum before escalation</li>
+<li><strong>Urgent Issues:</strong> 1 hour maximum before escalation</li>
+<li><strong>Complex Issues:</strong> 4 hours with regular updates</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🎯 Tier 2 Specializations:</div>
+<ul class="details-list">
+<li><strong>Windows Specialist:</strong> Server roles, Group Policy, PowerShell</li>
+<li><strong>Network Specialist:</strong> Switching, routing, wireless</li>
+<li><strong>Applications Specialist:</strong> Complex app configurations, integrations</li>
+<li><strong>Cloud Specialist:</strong> Azure, AWS, Microsoft 365 advanced features</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Escalation: Architecture changes → Tier 3, Vendor issues → Vendor Support</div>
+</div>
+</div>
+<div class="topic" data-keywords="network team scope responsibilities infrastructure switching routing firewall" data-tier="All">
+<div class="topic-title">
+                            Network Team Scope
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Network infrastructure specialists handling switching, routing, firewalls, and connectivity.
+                        </div>
+<div class="details-section">
+<div class="details-title">✅ Network Team Handles:</div>
+<ul class="details-list">
+<li><strong>Infrastructure:</strong> Switches, routers, firewalls, access points</li>
+<li><strong>Connectivity Issues:</strong> Site-to-site, WAN, internet connections</li>
+<li><strong>VLAN Management:</strong> Creation, modification, troubleshooting</li>
+<li><strong>Firewall Rules:</strong> Creating, modifying, troubleshooting rules</li>
+<li><strong>VPN Configuration:</strong> Site-to-site, client VPN setup</li>
+<li><strong>Wireless Infrastructure:</strong> Access point configuration, coverage</li>
+<li><strong>Network Monitoring:</strong> Performance, capacity planning</li>
+<li><strong>DNS/DHCP:</strong> Server configuration, scope management</li>
+<li><strong>Network Security:</strong> IPS, content filtering, threat analysis</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Escalate to Network Team When:</div>
+<ul class="details-list">
+<li>Multiple users can't access network resources</li>
+<li>Site-wide connectivity issues</li>
+<li>VLAN or routing problems</li>
+<li>Firewall rule changes needed</li>
+<li>VPN infrastructure issues</li>
+<li>Wireless coverage or performance problems</li>
+<li>Network device failures or alerts</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">❌ Network Team Does NOT Handle:</div>
+<ul class="details-list">
+<li>Individual user computer networking issues</li>
+<li>Application-specific connectivity (unless network-related)</li>
+<li>Email server configuration</li>
+<li>Server hardware issues</li>
+<li>User account or permission problems</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Contact: Network Team Ext. 2100 | Emergency: Infrastructure Manager</div>
+</div>
+</div>
+<div class="topic" data-keywords="server team infrastructure windows linux database virtualization" data-tier="All">
+<div class="topic-title">
+                            Server/Infrastructure Team Scope
+                            <span class="tier-badge tier-3">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Server and infrastructure specialists managing physical and virtual servers, databases, and core services.
+                        </div>
+<div class="details-section">
+<div class="details-title">✅ Server Team Handles:</div>
+<ul class="details-list">
+<li><strong>Server Hardware:</strong> Physical servers, hardware monitoring, replacement</li>
+<li><strong>Virtualization:</strong> VMware, Hyper-V, VM creation and management</li>
+<li><strong>Operating Systems:</strong> Windows Server, Linux administration</li>
+<li><strong>Database Systems:</strong> SQL Server, Oracle, MySQL administration</li>
+<li><strong>File Services:</strong> File servers, DFS, share permissions</li>
+<li><strong>Backup Systems:</strong> Backup software, recovery procedures</li>
+<li><strong>Domain Controllers:</strong> AD infrastructure, FSMO roles</li>
+<li><strong>Application Servers:</strong> IIS, Apache, application hosting</li>
+<li><strong>Storage:</strong> SAN, NAS, storage allocation</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Escalate to Server Team When:</div>
+<ul class="details-list">
+<li>Server performance or availability issues</li>
+<li>Database connectivity or performance problems</li>
+<li>File server access issues affecting multiple users</li>
+<li>Virtualization platform problems</li>
+<li>Backup and recovery requests</li>
+<li>Server hardware failures or alerts</li>
+<li>Domain controller or AD infrastructure issues</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">⏱️ Server Team Response Times:</div>
+<ul class="details-list">
+<li><strong>Server Down:</strong> 15 minutes response</li>
+<li><strong>Performance Issues:</strong> 1 hour response</li>
+<li><strong>Maintenance Requests:</strong> 1 business day</li>
+<li><strong>New Server Requests:</strong> 3-5 business days</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Contact: Server Team Ext. 2200 | Critical Issues: Infrastructure Manager</div>
+</div>
+</div>
+<div class="topic" data-keywords="security team cybersecurity incident response soc threat analysis" data-tier="All">
+<div class="topic-title">
+                            Security/Cybersecurity Team Scope
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Cybersecurity specialists handling security incidents, threat analysis, and security infrastructure.
+                        </div>
+<div class="details-section">
+<div class="details-title">✅ Security Team Handles:</div>
+<ul class="details-list">
+<li><strong>Incident Response:</strong> Security breaches, malware infections</li>
+<li><strong>Threat Analysis:</strong> Suspicious activity investigation</li>
+<li><strong>Vulnerability Management:</strong> Scanning, assessment, remediation</li>
+<li><strong>Access Control:</strong> Complex permission issues, privilege escalation</li>
+<li><strong>Security Tools:</strong> SIEM, EDR, security appliances</li>
+<li><strong>Compliance:</strong> Audit support, policy enforcement</li>
+<li><strong>Security Training:</strong> Awareness programs, phishing simulations</li>
+<li><strong>PKI Management:</strong> Certificate issues, encryption</li>
+<li><strong>Identity Management:</strong> Complex SSO, MFA issues</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 IMMEDIATE Escalation to Security:</div>
+<ul class="details-list">
+<li><strong>Suspected malware or virus infection</strong></li>
+<li><strong>Phishing emails or suspicious links</strong></li>
+<li><strong>Unauthorized access attempts</strong></li>
+<li><strong>Data breach or potential data loss</strong></li>
+<li><strong>Account compromise or suspicious activity</strong></li>
+<li><strong>Security alert notifications</strong></li>
+<li><strong>Compliance or audit-related issues</strong></li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">⏱️ Security Team Response:</div>
+<ul class="details-list">
+<li><strong>Critical Security Incidents:</strong> Immediate response</li>
+<li><strong>Suspicious Activity:</strong> Within 30 minutes</li>
+<li><strong>Access Issues:</strong> Within 1 hour</li>
+<li><strong>General Security Questions:</strong> Within 4 hours</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 URGENT: Security Team Ext. 9999 | After Hours: Security Manager Cell</div>
+</div>
+</div>
+<div class="topic" data-keywords="applications team software development custom applications integration" data-tier="All">
+<div class="topic-title">
+                            Applications Team Scope
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Application specialists handling custom software, integrations, and complex application issues.
+                        </div>
+<div class="details-section">
+<div class="details-title">✅ Applications Team Handles:</div>
+<ul class="details-list">
+<li><strong>Custom Applications:</strong> In-house developed software</li>
+<li><strong>Application Integration:</strong> API connections, data flow</li>
+<li><strong>Complex Configurations:</strong> Advanced application settings</li>
+<li><strong>Database Applications:</strong> Forms, reports, data entry systems</li>
+<li><strong>Business Applications:</strong> ERP, CRM, specialized software</li>
+<li><strong>Application Performance:</strong> Optimization, troubleshooting</li>
+<li><strong>User Access Management:</strong> Application-specific permissions</li>
+<li><strong>Application Updates:</strong> Deployment, testing, rollback</li>
+<li><strong>Training:</strong> Complex application functionality</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Escalate to Applications Team When:</div>
+<ul class="details-list">
+<li>Custom application errors or crashes</li>
+<li>Data integration or synchronization issues</li>
+<li>Application performance problems</li>
+<li>Complex configuration requirements</li>
+<li>Business process workflow issues</li>
+<li>Application-specific permission problems</li>
+<li>New feature requests or enhancements</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">❌ Applications Team Does NOT Handle:</div>
+<ul class="details-list">
+<li>Standard software installation (Office, Adobe, etc.)</li>
+<li>Operating system issues</li>
+<li>Network connectivity problems</li>
+<li>Hardware-related issues</li>
+<li>Basic user training for standard applications</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Contact: Applications Team Ext. 2300 | Project Manager for new requests</div>
+</div>
+</div>
+<div class="topic" data-keywords="onsite technician desktop support hardware installation field support" data-tier="All">
+<div class="topic-title">
+                            Onsite Technician Scope
+                            <span class="tier-badge tier-1">Tier 1-2</span>
+</div>
+<div class="topic-overview">
+                            Field technicians providing hands-on support for hardware, installations, and on-location troubleshooting.
+                        </div>
+<div class="details-section">
+<div class="details-title">✅ Onsite Technician Handles:</div>
+<ul class="details-list">
+<li><strong>Hardware Installation:</strong> Computers, printers, peripherals</li>
+<li><strong>Equipment Replacement:</strong> Swapping defective hardware</li>
+<li><strong>Physical Troubleshooting:</strong> Cable testing, connectivity checks</li>
+<li><strong>Desktop Setup:</strong> New employee workstation configuration</li>
+<li><strong>Office Moves:</strong> Equipment relocation and setup</li>
+<li><strong>Asset Management:</strong> Tagging, inventory, disposal</li>
+<li><strong>Basic Network:</strong> Cable runs, switch port configuration</li>
+<li><strong>Printer Maintenance:</strong> Physical repairs, toner replacement</li>
+<li><strong>Conference Room:</strong> AV equipment setup and troubleshooting</li>
+<li><strong>Mobile Device Setup:</strong> Phones, tablets, mobile accessories</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Request Onsite Technician When:</div>
+<ul class="details-list">
+<li>Physical hardware installation required</li>
+<li>Equipment needs to be moved or relocated</li>
+<li>Physical connectivity issues (cables, ports)</li>
+<li>New employee workstation setup</li>
+<li>Hardware replacement or repair needed</li>
+<li>Conference room or AV equipment issues</li>
+<li>Asset tagging or inventory required</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">⏱️ Onsite Response Times:</div>
+<ul class="details-list">
+<li><strong>Urgent (business critical):</strong> 2 hours</li>
+<li><strong>Standard requests:</strong> Same day</li>
+<li><strong>Scheduled installations:</strong> 1-2 business days</li>
+<li><strong>Office moves:</strong> 3-5 business days advance notice</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Contact: Onsite Team Ext. 2400 | Submit work orders through ticketing system</div>
+</div>
+</div>
+<div class="topic" data-keywords="operations team monitoring infrastructure management change control" data-tier="All">
+<div class="topic-title">
+                            Operations Team Scope
+                            <span class="tier-badge tier-3">Tier 3</span>
+</div>
+<div class="topic-overview">
+                            IT Operations specialists managing infrastructure monitoring, change control, and service delivery.
+                        </div>
+<div class="details-section">
+<div class="details-title">✅ Operations Team Handles:</div>
+<ul class="details-list">
+<li><strong>Infrastructure Monitoring:</strong> System health, performance metrics</li>
+<li><strong>Change Management:</strong> Change approval, scheduling, implementation</li>
+<li><strong>Incident Management:</strong> Major incident coordination</li>
+<li><strong>Service Delivery:</strong> SLA monitoring, service reporting</li>
+<li><strong>Capacity Planning:</strong> Resource usage analysis, forecasting</li>
+<li><strong>Automation:</strong> Process automation, scripting</li>
+<li><strong>Documentation:</strong> Procedures, runbooks, knowledge base</li>
+<li><strong>Vendor Management:</strong> External service provider coordination</li>
+<li><strong>Compliance:</strong> Audit preparation, control implementation</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Escalate to Operations When:</div>
+<ul class="details-list">
+<li>Major incidents affecting multiple services</li>
+<li>Change requests requiring approval</li>
+<li>Service level agreement breaches</li>
+<li>Infrastructure changes or upgrades</li>
+<li>Vendor escalations needed</li>
+<li>Process improvement recommendations</li>
+<li>Compliance or audit requirements</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🎯 Operations Specializations:</div>
+<ul class="details-list">
+<li><strong>Change Manager:</strong> Change approval board, scheduling</li>
+<li><strong>Incident Manager:</strong> Major incident response coordination</li>
+<li><strong>Service Manager:</strong> SLA monitoring, service reporting</li>
+<li><strong>Automation Engineer:</strong> Process automation, scripting</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Contact: Operations Manager Ext. 2500 | Change requests via CAB process</div>
+</div>
+</div>
+<div class="topic" data-keywords="business services erp crm finance hr applications business systems" data-tier="All">
+<div class="topic-title">
+                            Business Services Team Scope
+                            <span class="tier-badge tier-2">Tier 2-3</span>
+</div>
+<div class="topic-overview">
+                            Business application specialists supporting ERP, CRM, HR, and other business-critical systems.
+                        </div>
+<div class="details-section">
+<div class="details-title">✅ Business Services Handles:</div>
+<ul class="details-list">
+<li><strong>ERP Systems:</strong> SAP, Oracle, Microsoft Dynamics</li>
+<li><strong>CRM Applications:</strong> Salesforce, HubSpot, customer management</li>
+<li><strong>HR Systems:</strong> Workday, ADP, employee management</li>
+<li><strong>Financial Applications:</strong> Accounting, budgeting, reporting systems</li>
+<li><strong>Business Intelligence:</strong> Power BI, Tableau, reporting tools</li>
+<li><strong>Workflow Systems:</strong> Approval processes, automation</li>
+<li><strong>Data Integration:</strong> System-to-system data flow</li>
+<li><strong>Business Process:</strong> Workflow optimization, training</li>
+<li><strong>Compliance:</strong> Business system audit support</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Escalate to Business Services When:</div>
+<ul class="details-list">
+<li>ERP or CRM system issues</li>
+<li>Business process workflow problems</li>
+<li>Data integration or synchronization issues</li>
+<li>Financial or HR system access problems</li>
+<li>Business intelligence reporting issues</li>
+<li>Complex business application configuration</li>
+<li>New business requirement implementations</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">⏱️ Business Services Response:</div>
+<ul class="details-list">
+<li><strong>Business Critical:</strong> 1 hour response</li>
+<li><strong>Standard Issues:</strong> 4 hours response</li>
+<li><strong>Enhancement Requests:</strong> 1-2 business days</li>
+<li><strong>New Implementations:</strong> Project timeline</li>
+</ul>
+</div>
+<div class="escalation-box">
+<div class="escalation-title">📞 Contact: Business Services Ext. 2600 | Business Analyst for new requirements</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-expanded="false" class="category-card" data-category="Quick Escalation Matrix">
+<div aria-controls="cat-content-15" class="category-header" role="button" tabindex="0">
+<div>
+<div class="category-title">⚡ Quick Escalation Matrix</div>
+<div>Fast reference for common issues and correct escalation paths</div>
+</div>
+<span class="expand-icon">▼</span>
+</div>
+<div class="category-content" id="cat-content-15">
+<div class="topic" data-keywords="quick reference escalation matrix routing guide support teams" data-tier="All">
+<div class="topic-title">
+                            Issue → Team Quick Reference
+                            <span class="tier-badge tier-1">All Tiers</span>
+</div>
+<div class="topic-overview">
+                            Fast lookup table for common issues and their correct escalation paths.
+                        </div>
+<div class="details-section">
+<div class="details-title">🔐 Authentication &amp; Access Issues:</div>
+<ul class="details-list">
+<li><strong>Password Reset:</strong> Tier 1 → Identity Team (if complex)</li>
+<li><strong>Account Lockout:</strong> Tier 1 → Active Directory Team</li>
+<li><strong>MFA Problems:</strong> Tier 1 → Identity Team → Security Team</li>
+<li><strong>SSO Issues:</strong> Tier 2 → Identity Team → Vendor Support</li>
+<li><strong>Permissions Issues:</strong> Tier 1 → Application Owner → Security Team</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🌐 Network &amp; Connectivity Issues:</div>
+<ul class="details-list">
+<li><strong>No Internet Access:</strong> Tier 1 → Network Team</li>
+<li><strong>Slow Network:</strong> Tier 1 → Network Team</li>
+<li><strong>VPN Problems:</strong> Tier 1 → Network Team → Security Team</li>
+<li><strong>WiFi Issues:</strong> Tier 1 → Network Team</li>
+<li><strong>Printer Network Issues:</strong> Tier 1 → Network Team</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">📧 Email &amp; Communication Issues:</div>
+<ul class="details-list">
+<li><strong>Outlook Configuration:</strong> Tier 1 → Exchange Team</li>
+<li><strong>Email Delivery Issues:</strong> Tier 1 → Exchange Team</li>
+<li><strong>Teams Problems:</strong> Tier 1 → Microsoft 365 Team</li>
+<li><strong>SharePoint Access:</strong> Tier 1 → SharePoint Admin</li>
+<li><strong>Mobile Email Setup:</strong> Tier 1 → Exchange Team</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🖥️ Hardware &amp; Desktop Issues:</div>
+<ul class="details-list">
+<li><strong>Computer Won't Boot:</strong> Tier 1 → Desktop Support → Onsite Tech</li>
+<li><strong>Hardware Installation:</strong> Onsite Technician</li>
+<li><strong>Printer Hardware:</strong> Tier 1 → Onsite Tech → Facilities</li>
+<li><strong>Monitor Issues:</strong> Tier 1 → Desktop Support</li>
+<li><strong>Performance Issues:</strong> Tier 1 → Desktop Support</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🏢 Business Application Issues:</div>
+<ul class="details-list">
+<li><strong>ERP System Issues:</strong> Business Services Team</li>
+<li><strong>CRM Problems:</strong> Business Services Team</li>
+<li><strong>HR System Issues:</strong> Business Services Team</li>
+<li><strong>Custom Applications:</strong> Applications Team</li>
+<li><strong>Database Issues:</strong> Database Team → Server Team</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Security &amp; Compliance Issues:</div>
+<ul class="details-list">
+<li><strong>Malware/Virus:</strong> IMMEDIATE → Security Team</li>
+<li><strong>Phishing Email:</strong> IMMEDIATE → Security Team</li>
+<li><strong>Suspected Breach:</strong> IMMEDIATE → Security Team → CISO</li>
+<li><strong>Data Loss:</strong> IMMEDIATE → Security Team → Legal</li>
+<li><strong>Compliance Issues:</strong> Security Team → Compliance Officer</li>
+</ul>
+</div>
+<div class="command-box">
+<strong>Emergency Contacts:</strong><br/>
+                            Security Team: Ext. 9999<br/>
+                            Network Team: Ext. 2100<br/>
+                            Server Team: Ext. 2200<br/>
+                            Operations Manager: Ext. 2500<br/>
+                            After Hours: IT Manager Cell
+                        </div>
+</div>
+<div class="topic" data-keywords="escalation timing sla response time urgency priority" data-tier="All">
+<div class="topic-title">
+                            Escalation Timing Guidelines
+                            <span class="tier-badge tier-1">All Tiers</span>
+</div>
+<div class="topic-overview">
+                            When to escalate based on issue priority, complexity, and time spent troubleshooting.
+                        </div>
+<div class="details-section">
+<div class="details-title">⏰ Time-Based Escalation Rules:</div>
+<ul class="details-list">
+<li><strong>Tier 1 → Tier 2:</strong> 30 minutes for standard, 15 minutes for urgent</li>
+<li><strong>Tier 2 → Tier 3:</strong> 2 hours for standard, 1 hour for urgent</li>
+<li><strong>Any Tier → Security:</strong> Immediate for security issues</li>
+<li><strong>Any Tier → Manager:</strong> SLA breach imminent</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🚨 Immediate Escalation Triggers:</div>
+<ul class="details-list">
+<li><strong>Security Incidents:</strong> Any suspected security issue</li>
+<li><strong>System Outages:</strong> Services affecting multiple users</li>
+<li><strong>Data Loss:</strong> Potential data corruption or loss</li>
+<li><strong>VIP Users:</strong> Executive or critical business user issues</li>
+<li><strong>Compliance:</strong> Audit or regulatory-related issues</li>
+<li><strong>Safety:</strong> Any potential safety concerns</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">📊 Escalation Decision Matrix:</div>
+<ul class="details-list">
+<li><strong>High Impact + High Urgency:</strong> Immediate escalation</li>
+<li><strong>High Impact + Low Urgency:</strong> Escalate within 1 hour</li>
+<li><strong>Low Impact + High Urgency:</strong> Escalate within 2 hours</li>
+<li><strong>Low Impact + Low Urgency:</strong> Follow standard timing</li>
+</ul>
+</div>
+<div class="details-section">
+<div class="details-title">🎯 Escalation Quality Checklist:</div>
+<ul class="details-list">
+<li>☐ Complete problem description provided</li>
+<li>☐ All troubleshooting steps documented</li>
+<li>☐ Business impact clearly stated</li>
+<li>☐ User contact information included</li>
+<li>☐ Environment details documented</li>
+<li>☐ Workarounds identified (if any)</li>
+<li>☐ Escalation reason clearly explained</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+    </section>
+
+    <div id="empty" class="empty" hidden>No results match your filters. Try clearing the search or filters.</div>
+  </main>
+
+  <button id="backToTop">↑ Top</button>
+
+  <script>
+    (function(){
+      const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>Array.from(el.querySelectorAll(s));
+      const elKB=$('#knowledgeBase'), elQ=$('#q'), elCat=$('#categoryFilter'), elTier=$('#tierFilter'), elCount=$('#count'), elEmpty=$('#empty');
+
+      // Theme (light default)
+      const themeKey='kb-theme';
+      const applyTheme = (t)=>document.documentElement.setAttribute('data-theme', t==='dark'?'dark':'light');
+      applyTheme(localStorage.getItem(themeKey)||'light');
+      $('#toggleTheme').addEventListener('click',()=>{ const cur=document.documentElement.getAttribute('data-theme'); const nxt=cur==='dark'?'light':'dark'; applyTheme(nxt); localStorage.setItem(themeKey, nxt); });
+      document.addEventListener('keydown',(e)=>{ if(e.key.toLowerCase()==='d' && !e.metaKey && !e.ctrlKey && (e.target.tagName||'').toLowerCase()!=='input') $('#toggleTheme').click(); });
+
+      // Click handlers
+      $$('.category-header', elKB).forEach(h=>{ const card=h.closest('.category-card');
+        h.addEventListener('click',()=>toggle(card));
+        h.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(card); } });
+      });
+      function toggle(card){ card.setAttribute('aria-expanded', String(card.getAttribute('aria-expanded')!=='true')); }
+
+      // Populate category filter
+      function refreshCats(){
+        const cats=[...new Set($$('.category-card', elKB).map(c=>c.getAttribute('data-category')).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+        elCat.innerHTML='<option value="">All Categories</option>'+cats.map(c=>`<option>${c}</option>`).join('');
+      }; refreshCats();
+
+      // Topic anchors + copy-link buttons
+      (function enhanceTopics(){
+        $$('.topic', elKB).forEach((t,i)=>{
+          if(!t.id) t.id='t-'+(i+1);
+          const titleEl=t.querySelector('h4, .topic-title');
+          if(titleEl && !titleEl.querySelector('.linkbtn')){ const b=document.createElement('button'); b.className='linkbtn'; b.type='button'; b.textContent='🔗 Link';
+            b.addEventListener('click',()=>{ const rel='#topic='+t.id; navigator.clipboard.writeText(rel); });
+            titleEl.appendChild(b);
+          }
+        });
+      })();
+
+      // Search & filters (with highlight)
+      function text(el){ return (el.textContent||'').toLowerCase(); }
+      function clearHighlights(scope){ $$('.hl', scope).forEach(m=>{ const node=document.createTextNode(m.textContent); m.replaceWith(node); }); }
+      function highlightQuery(){ const q=elQ.value.trim(); $$('.topic:not([hidden])', elKB).forEach(t=>{ clearHighlights(t); if(!q) return; const rx=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'); ['h4','.topic-title','.topic-overview','.ul li'].forEach(sel=>{ t.querySelectorAll(sel).forEach(el=>{ el.innerHTML=el.innerHTML.replace(rx, m=>`<mark class="hl">${m}</mark>`); }); }); }); }
+      function apply(){ const qv=elQ.value.trim().toLowerCase(), cv=elCat.value, tv=elTier.value; let tShown=0,cShown=0;
+        $$('.category-card', elKB).forEach(card=>{ const cardCat=card.getAttribute('data-category')||''; let any=0;
+          $$('.topic', card).forEach(t=>{ const okQ=(qv?text(t).includes(qv):true), okT=!tv||(t.getAttribute('data-tier')||'').includes(tv), okC=!cv||cardCat===cv, show=okQ&&okT&&okC; t.hidden=!show; if(show){ any++; tShown++; } });
+          card.hidden=any===0; if(!card.hidden) cShown++;
+        });
+        elEmpty.hidden=tShown!==0; elCount.textContent=(qv||cv||tv)?`${tShown} topic${tShown!==1?'s':''} shown in ${cShown} categor${cShown!==1?'ies':'y'}`:'';
+        highlightQuery();
+      }
+      elQ.addEventListener('input', apply); elCat.addEventListener('change', apply); elTier.addEventListener('change', apply);
+      document.addEventListener('keydown',(e)=>{ const tag=(e.target.tagName||'').toLowerCase(); if(e.key==='/' && tag!=='input' && tag!=='textarea'){ e.preventDefault(); elQ.focus(); } if(e.key.toLowerCase()==='e' && tag!=='input') $('#expandAll').click(); if(e.key.toLowerCase()==='c' && tag!=='input') $('#collapseAll').click(); });
+      $('#expandAll').addEventListener('click',()=>$$('.category-card').forEach(c=>c.setAttribute('aria-expanded','true')));
+      $('#collapseAll').addEventListener('click',()=>$$('.category-card').forEach(c=>c.setAttribute('aria-expanded','false')));
+      $('#print').addEventListener('click',()=>window.print());
+      $('#reset').addEventListener('click',()=>{ elQ.value=''; elCat.value=''; elTier.value=''; apply(); });
+
+      // Back to top
+      const back=$('#backToTop'); window.addEventListener('scroll',()=>{ if(scrollY>300) back.classList.add('show'); else back.classList.remove('show'); }); back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+      // Shortcuts helper
+      const cheats=document.createElement('div'); cheats.style.position='fixed'; cheats.style.right='20px'; cheats.style.top='70px'; cheats.style.padding='10px 12px'; cheats.style.border='1px solid var(--border)'; cheats.style.background='var(--card)'; cheats.style.borderRadius='12px'; cheats.style.boxShadow='var(--shadow)'; cheats.style.display='none'; cheats.innerHTML='<strong>Shortcuts</strong><br> / focus search<br> E expand all<br> C collapse all<br> D toggle theme';
+      document.body.appendChild(cheats); $('#shortcuts').addEventListener('click',()=>{ cheats.style.display=(cheats.style.display==='none'?'block':'none'); });
+
+      // Deep link: #topic=...
+      if(!String(location.href).startsWith('about:')){ const p=new URLSearchParams(location.hash.slice(1)); const topic=p.get('topic'); if(topic){ const t=document.getElementById(topic); if(t){ const card=t.closest('.category-card'); if(card) card.setAttribute('aria-expanded','true'); t.scrollIntoView({behavior:'smooth',block:'center'}); } } }
+      apply();
+    })();
+  </script>
+</body>
+</html>

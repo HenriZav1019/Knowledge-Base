@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT KB • Service Catalog & Workflows (v7)</title>
+  <style>
+    :root {
+      --bg: #f7fbff;
+      --bg-2: #ffffff;
+      --ink: #0b1f33;
+      --muted: #5a6b7a;
+      --brand: #1f7ae0;
+      --brand-2: #0e61b9;
+      --ok: #0aa36a;
+      --warn: #f5a524;
+      --err: #dc3545;
+      --border: #e2e8f0;
+      --card-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: linear-gradient(180deg, var(--bg), #eef6ff 60%, var(--bg)); }
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(6px); background: rgba(247,251,255,.9); border-bottom: 1px solid var(--border); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 16px 20px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; box-shadow: var(--card-shadow); object-fit: cover; }
+    .brand h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: .2px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .search { flex:1; position: relative; }
+    .search input { width:100%; padding: 12px 40px 12px 14px; border:1px solid var(--border); border-radius: 12px; background: var(--bg-2); box-shadow: var(--card-shadow); font-size: 14px; }
+    .search button { position:absolute; right:6px; top:6px; border: 0; background: var(--brand); color:#fff; padding: 8px 12px; border-radius: 8px; cursor:pointer; }
+    .layout { display:grid; grid-template-columns: 280px 1fr; gap: 20px; padding: 22px; max-width: 1180px; margin: 0 auto; }
+    nav { position: sticky; top:72px; align-self: start; }
+    nav .card { padding: 14px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--card-shadow); }
+    nav .card h3 { margin: 6px 8px 10px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+    nav a { display:block; padding: 10px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+    nav a:hover { background: #eaf3ff; color: var(--brand-2); }
+    main { display:flex; flex-direction:column; gap: 16px; }
+
+    .section { background: var(--bg-2); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--card-shadow); padding: 18px; }
+    .section h2 { margin: 8px 4px 12px; font-size: 20px; }
+    .muted { color: var(--muted); }
+
+    details.accordion { border:1px solid var(--border); border-radius: 14px; padding: 0; overflow: hidden; background: #fbfdff; }
+    details.accordion + details.accordion { margin-top: 10px; }
+    details.accordion summary { list-style:none; cursor:pointer; padding: 14px 16px; font-weight:700; background: #f3f8ff; }
+    details.accordion[open] summary { border-bottom:1px solid var(--border); background:#eaf3ff; }
+    .content { padding: 14px 16px; }
+
+    .grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .kpi { padding: 14px; border:1px dashed var(--border); border-radius: 12px; background:#fcfeff; }
+
+    table { width:100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { text-align:left; background:#f8fbff; }
+    tr:hover td { background:#fdfefe; }
+
+    .pill { display:inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; border:1px solid var(--border); }
+    .pill.incident { background:#fff5f5; color: #b42318; border-color:#ffdada; }
+    .pill.req { background:#eefcf5; color:#05603a; border-color:#cbf0dc; }
+    .pill.change { background:#fef7ee; color:#93370d; border-color:#fde1c2; }
+    .pill.task { background:#eef6ff; color:#1e4fa1; border-color:#d7e7ff; }
+
+    .note { padding: 10px 12px; border-left: 3px solid var(--brand); background:#f5faff; border-radius: 8px; }
+    .warn { border-left-color: var(--warn); background:#fff9ea; }
+    .danger { border-left-color: var(--err); background:#fff5f7; }
+
+    .small { font-size: 12px; }
+    .copy { float:right; background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; cursor: pointer; font-size: 12px; }
+
+    .footer { text-align:center; color: var(--muted); font-size:12px; padding: 24px; }
+
+    @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } nav { position: static; } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <img src="logo.png" alt="Logo" onerror="this.style.display='none'" />
+        <h1>IT Knowledge Base — Service Catalog & Workflows</h1>
+      </div>
+      <div class="search">
+        <input id="globalSearch" type="search" placeholder="Search in page (e.g., 'VPN', 'Emergency change', 'MTTR')…" />
+        <button onclick="doSearch()">Find</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav>
+      <div class="card">
+        <h3>On this page</h3>
+        <a href="#overview">Overview</a>
+        <a href="#types">Ticket Types</a>
+        <a href="#categorization">Categorization Cheat Sheet</a>
+        <a href="#priority">Priority & Impact</a>
+        <a href="#kpi">KPIs & SLAs</a>
+        <a href="#artifacts">Required Artifacts</a>
+        <a href="#workflows">Standard Workflows</a>
+        <a href="#templates">Templates</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </nav>
+
+    <main>
+      <section id="overview" class="section">
+        <h2>Overview</h2>
+        <p class="muted">Use this guide to quickly classify tickets, select the right workflow, and ensure we capture the right artifacts and metrics. If something is <strong>broken or degraded</strong> → <span class="pill incident">Incident</span>. If someone is <strong>asking for something</strong> (access, info, setup) → <span class="pill req">Service Request</span>. Planned changes go through <span class="pill change">Change</span>, and implementation pieces are tracked as <span class="pill task">Tasks/Subtasks</span>.</p>
+      </section>
+
+      <section id="types" class="section">
+        <h2>Ticket Types</h2>
+
+        <details class="accordion" open>
+          <summary><span class="pill incident">Incident</span> — Unplanned interruption or reduction in service</summary>
+          <div class="content">
+            <div class="note">Goal: restore service quickly, minimize business impact; perform root-cause or link to Problem Management separately if needed.</div>
+            <div class="grid" style="margin-top:12px;">
+              <div class="kpi">
+                <strong>When to use</strong>
+                <ul>
+                  <li>Outage or degradation (e.g., VPN down, SSID not broadcasting, switch failed, server down).</li>
+                  <li>Application faults (e.g., Excel crashing, SharePoint error pages).</li>
+                  <li>Security events impacting availability or integrity.</li>
+                </ul>
+              </div>
+              <div class="kpi">
+                <strong>Not used for</strong>
+                <ul>
+                  <li>New access, software install, info requests → <span class="pill req">Service Request</span>.</li>
+                  <li>Planned changes → <span class="pill change">Change</span>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary><span class="pill req">Service Request</span> — Standard request for access, info, or setup</summary>
+          <div class="content">
+            <div class="note">Goal: deliver the requested service via a predefined, repeatable fulfillment process (catalog item, approvals, SLAs).</div>
+            <ul>
+              <li>Password reset, new VPN access, software installation, new SharePoint site or permissions (no underlying error).</li>
+              <li>Equipment requests (e.g., laptop, headset), distribution list changes, mailbox delegations.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary><span class="pill change">Change Request</span> — Planned modification to infrastructure/app/service</summary>
+          <div class="content">
+            <div class="note">Goal: assess risk, get approvals, schedule, implement safely with rollback and testing.</div>
+            <table>
+              <thead><tr><th>Type</th><th>When used</th><th>Typical approvals</th><th>Lead time</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Standard (Minor)</strong></td><td>Low-risk, pre-approved, well-documented (e.g., monthly patching, standard firewall rule template).</td><td>Pre-approved by CAB policy.</td><td>Catalog-defined</td></tr>
+                <tr><td><strong>Normal (Major)</strong></td><td>Non-trivial risk or impact; requires assessment (e.g., switch replacement, DB parameter change).</td><td>Change Manager + CAB/Service Owner.</td><td>3–10 business days</td></tr>
+                <tr><td><strong>Emergency (Urgent)</strong></td><td>Immediate risk to business; must act now to restore service or prevent outage.</td><td>Expedited CAB / Duty approver; post-review required.</td><td>Asap; PIR mandatory</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary><span class="pill task">Task & Subtask</span> — Implementation or fulfillment units of work</summary>
+          <div class="content">
+            <ul>
+              <li>Break large work into assignable pieces with clear DoD (Definition of Done).</li>
+              <li>Used under <em>Incidents</em> (triage, restore actions), <em>Requests</em> (fulfillment steps), and <em>Changes</em> (implementation plan).</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="categorization" class="section">
+        <h2>Categorization Cheat Sheet</h2>
+        <div class="note">Use the decision rule: <strong>Broken/Degraded → Incident</strong>. <strong>Asking for something → Service Request</strong>. <strong>Planned modification → Change</strong>.</div>
+        <table id="cheatsheet">
+          <thead>
+            <tr><th>Scenario</th><th>Category</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr data-keywords="password reset"><td>Password reset</td><td><span class="pill req">Service Request</span></td><td>Standard, repeatable fulfillment.</td></tr>
+            <tr data-keywords="vpn issue down cannot connect"><td>VPN issue (cannot connect)</td><td><span class="pill incident">Incident</span></td><td>Service unavailable/degraded.</td></tr>
+            <tr data-keywords="vpn access new add user"><td>New VPN access request</td><td><span class="pill req">Service Request</span></td><td>Provisioning access, not a failure.</td></tr>
+            <tr data-keywords="switch internet not working"><td>Internet switch not working</td><td><span class="pill incident">Incident</span></td><td>Network component failure.</td></tr>
+            <tr data-keywords="ssid wifi not working"><td>SSID (Wi‑Fi) not working</td><td><span class="pill incident">Incident</span></td><td>Wireless service outage.</td></tr>
+            <tr data-keywords="server down outage critical"><td>Server down</td><td><span class="pill incident">Incident</span></td><td>Outage affecting users/services.</td></tr>
+            <tr data-keywords="sharepoint issue cannot access error"><td>SharePoint issue (cannot access)</td><td><span class="pill incident">Incident</span></td><td>Service failure blocks work.</td></tr>
+            <tr data-keywords="sharepoint permissions new site"><td>New SharePoint site or permissions</td><td><span class="pill req">Service Request</span></td><td>Provisioning action.</td></tr>
+            <tr data-keywords="excel crash slow add-in error"><td>Excel crashing / add‑in error</td><td><span class="pill incident">Incident</span></td><td>Application fault degrading service.</td></tr>
+            <tr data-keywords="software install license new app"><td>Software installation request</td><td><span class="pill req">Service Request</span></td><td>Catalog fulfillment task.</td></tr>
+            <tr data-keywords="planned change patching firewall migration"><td>Monthly patching (planned)</td><td><span class="pill change">Change (Standard)</span></td><td>Pre-approved low risk.</td></tr>
+            <tr data-keywords="replace switch schedule"><td>Switch replacement (scheduled)</td><td><span class="pill change">Change (Normal)</span></td><td>Risk assessed & approved.</td></tr>
+            <tr data-keywords="emergency hotfix security"><td>Emergency security hotfix</td><td><span class="pill change">Change (Emergency)</span></td><td>Urgent to prevent/restore outage.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="priority" class="section">
+        <h2>Priority & Impact Matrix</h2>
+        <div class="grid">
+          <div class="kpi">
+            <strong>Impact</strong>
+            <ul>
+              <li><em>High</em>: Org-wide or critical service</li>
+              <li><em>Medium</em>: Department / multiple users</li>
+              <li><em>Low</em>: Single user / minor function</li>
+            </ul>
+          </div>
+          <div class="kpi">
+            <strong>Urgency</strong>
+            <ul>
+              <li><em>High</em>: Severe business time sensitivity</li>
+              <li><em>Medium</em>: Important but workarounds exist</li>
+              <li><em>Low</em>: Minimal impact / flexible timing</li>
+            </ul>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Impact ↓ / Urgency →</th><th>High</th><th>Medium</th><th>Low</th></tr></thead>
+          <tbody>
+            <tr><th>High</th><td>P1 (Critical)</td><td>P2 (High)</td><td>P3 (Medium)</td></tr>
+            <tr><th>Medium</th><td>P2 (High)</td><td>P3 (Medium)</td><td>P4 (Low)</td></tr>
+            <tr><th>Low</th><td>P3 (Medium)</td><td>P4 (Low)</td><td>P5 (Minor)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="kpi" class="section">
+        <h2>KPIs & SLAs</h2>
+        <div class="grid">
+          <div class="kpi">
+            <strong>Incident KPIs</strong>
+            <ul>
+              <li><b>MTTA</b> (Mean Time to Acknowledge)</li>
+              <li><b>MTTR</b> (Mean Time to Restore/Resolve)</li>
+              <li><b>First Contact Resolution</b> (FCR)</li>
+              <li><b>Reopen rate</b></li>
+              <li><b>P1/P2 volume</b> & backlog aging</li>
+            </ul>
+          </div>
+          <div class="kpi">
+            <strong>Service Request KPIs</strong>
+            <ul>
+              <li><b>Fulfillment time</b> (end-to-end)</li>
+              <li><b>SLA Met %</b> by catalog item</li>
+              <li><b>Approval cycle time</b></li>
+              <li><b>Right-first-time</b> (no rework)</li>
+            </ul>
+          </div>
+          <div class="kpi">
+            <strong>Change KPIs</strong>
+            <ul>
+              <li><b>Change Success Rate</b></li>
+              <li><b>Change Failure Rate</b> (incidents caused)</li>
+              <li><b>% Emergency Changes</b></li>
+              <li><b>Lead time to deploy</b></li>
+              <li><b>PIR</b> completion on time</li>
+            </ul>
+          </div>
+          <div class="kpi">
+            <strong>Quality & Experience</strong>
+            <ul>
+              <li><b>CSAT</b> / CES after closure</li>
+              <li><b>Communication timeliness</b> (updates within SLA)</li>
+              <li><b>Knowledge reuse</b> (KB links attached)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="artifacts" class="section">
+        <h2>Required Artifacts</h2>
+        <details class="accordion" open>
+          <summary>Incident Artifacts</summary>
+          <div class="content">
+            <ul>
+              <li>Impact statement, timeline, hypothesis & actions log</li>
+              <li>Workarounds, comms to users/stakeholders</li>
+              <li>Root cause (if known) or link to Problem ticket</li>
+              <li>KB linkage (known errors, troubleshooting)</li>
+            </ul>
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>Service Request Artifacts</summary>
+          <div class="content">
+            <ul>
+              <li>Validated request form / catalog item</li>
+              <li>Approvals (if required), fulfillment steps</li>
+              <li>Evidence of completion (screenshots/logs)</li>
+              <li>KB linkage for standard work</li>
+            </ul>
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>Change Request Artifacts</summary>
+          <div class="content">
+            <ul>
+              <li>Change description, scope, risk assessment</li>
+              <li>Implementation plan, <b>backout/rollback</b> plan</li>
+              <li>Testing/validation plan & results</li>
+              <li>Approvals (CAB/Service Owner), schedule, comms plan</li>
+              <li>Post‑Implementation Review (PIR) for Normal/Emergency</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="workflows" class="section">
+        <h2>Standard Workflows</h2>
+        <details class="accordion" open>
+          <summary>Incident Workflow (summary)</summary>
+          <div class="content">
+            <ol>
+              <li>Log & classify (service, CI, impact/urgency → priority)</li>
+              <li>Initial diagnosis & workaround; update stakeholders</li>
+              <li>Escalate (functional/technical) as needed; create tasks</li>
+              <li>Restore service; confirm with users</li>
+              <li>Close with artifacts; link Problem if root-cause pursued</li>
+            </ol>
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>Service Request Workflow (summary)</summary>
+          <div class="content">
+            <ol>
+              <li>Catalog item submitted → auto/manager approval</li>
+              <li>Fulfillment tasks created (access, install, config)</li>
+              <li>Validate completion; notify requester</li>
+              <li>Close with evidence; measure SLA</li>
+            </ol>
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>Change Workflow (summary)</summary>
+          <div class="content">
+            <ol>
+              <li>Raise change (type: Standard/Normal/Emergency)</li>
+              <li>Assess risk & impact; schedule window; approvals</li>
+              <li>Implement via tasks; validate; communicate</li>
+              <li>Close change; perform PIR (if required)</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <section id="templates" class="section">
+        <h2>Templates</h2>
+        <details class="accordion" open>
+          <summary>Incident Update Snippet</summary>
+          <div class="content">
+<pre id="snip1" class="small">[INCIDENT UPDATE]
+Service: {{Service}}
+Priority: {{P1..P5}}
+Impact: {{Org-wide/Dept/Single}} | Urgency: {{High/Med/Low}}
+Status: {{Investigating/Identified/Monitoring/Resolved}}
+Symptom: {{What users see}}
+Timeline: {{Key timestamps}}
+Workaround: {{If any}}
+Next update by: {{Time}}
+</pre>
+            <button class="copy" data-target="snip1">Copy</button>
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>Change Plan Skeleton</summary>
+          <div class="content">
+<pre id="snip2" class="small">Title: {{System}} – {{Change summary}}
+Type: {{Standard/Normal/Emergency}}
+Risk: {{Low/Med/High}} | Impact: {{Service(s)}}
+Window: {{Start–End (TZ)}}
+Implementation Steps:
+1) ...
+2) ...
+Validation Steps:
+1) ...
+Rollback/Backout Plan:
+1) ...
+Comms Plan: {{Who, when, how}}
+Approvals: {{Names/roles}}
+PIR Due: {{Date}}
+</pre>
+            <button class="copy" data-target="snip2">Copy</button>
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>Service Request Fulfillment Checklist</summary>
+          <div class="content">
+<pre id="snip3" class="small">Catalog Item: {{Name}}
+Pre‑checks: requester identity ✓ approvals ✓ prerequisites ✓
+Tasks:
+[] Provision access / install software / configure
+[] Validate with requester
+[] Record evidence (screens/logs)
+[] Update KB if needed
+</pre>
+            <button class="copy" data-target="snip3">Copy</button>
+          </div>
+        </details>
+      </section>
+
+      <section id="faq" class="section">
+        <h2>FAQ</h2>
+        <details class="accordion" open>
+          <summary>Incident vs Service Request — quick rule?</summary>
+          <div class="content">If it’s <em>broken</em> or <em>degraded</em>, it’s an <span class="pill incident">Incident</span>. If someone needs <em>access/setup/info</em>, it’s a <span class="pill req">Service Request</span>. Planned work is a <span class="pill change">Change</span>.</div>
+        </details>
+        <details class="accordion">
+          <summary>Where do Tasks/Subtasks fit?</summary>
+          <div class="content">Use them to execute the work inside Incidents, Requests, and Changes (triage, fulfillment, implementation). Each task should have a clear "Definition of Done".</div>
+        </details>
+        <details class="accordion">
+          <summary>What’s a good default priority?</summary>
+          <div class="content">Use the Impact×Urgency matrix. For a single user with a workaround, start at P4. For org-wide outages, use P1 and escalate.</div>
+        </details>
+      </section>
+
+      <div class="footer">v7 • Built with ❤️ for your Service Desk • Customize the logo by replacing <code>logo.png</code> in the same folder.</div>
+    </main>
+  </div>
+
+  <script>
+    function doSearch() {
+      const q = document.getElementById('globalSearch').value.trim().toLowerCase();
+      const rows = document.querySelectorAll('#cheatsheet tbody tr');
+      rows.forEach(r => {
+        const text = (r.innerText + ' ' + (r.dataset.keywords || '')).toLowerCase();
+        r.style.display = q && !text.includes(q) ? 'none' : '';
+      });
+      // expand all accordions if searching
+      document.querySelectorAll('details.accordion').forEach(d => d.open = true);
+    }
+    document.getElementById('globalSearch').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+    // Safe single-open behavior on section accordions within each group
+    document.querySelectorAll('.section').forEach(section => {
+      const details = section.querySelectorAll('details.accordion');
+      details.forEach(d => {
+        d.addEventListener('toggle', () => {
+          if (d.open) {
+            details.forEach(other => { if (other !== d) other.removeAttribute('open'); });
+          }
+        });
+      });
+    });
+
+    // Copy buttons
+    document.querySelectorAll('button.copy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.target;
+        const el = document.getElementById(id);
+        if (!el) return;
+        const range = document.createRange();
+        range.selectNode(el);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        try { document.execCommand('copy'); btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy', 1200); } catch (e) {}
+        sel.removeAllRanges();
+      });
+    });
+  </script>
+</body>
+</html>
